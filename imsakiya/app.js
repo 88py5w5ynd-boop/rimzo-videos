@@ -161,7 +161,7 @@ function renderDay() {
 function updateShare() {
   const day = days[sel];
   const lines = [
-    `🌙 إمساكية رمضان ١٤٤٨ — ${D.city}`,
+    `🌙 إمساكية رمضان ١٤٤٨ — ${D.cityFull || D.city}`,
     `اليوم ${ar(day.d)} · ${dateLong(day)}`,
     '',
     `الإمساك: ${fmt12(day.imsak)}`,
