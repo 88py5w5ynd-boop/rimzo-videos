@@ -112,7 +112,8 @@ body:not(.gl-ok) #sky3d{display:none}
 .pill.off{background:#d9d2c2;color:#7b7261}
 
 /* times */
-.times{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px}
+.times{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (min-width:560px){.times{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px}}
 .time{
   background:var(--card);border:1px solid var(--line);border-radius:var(--r);
   padding:12px 12px 11px;box-shadow:var(--shadow);position:relative;overflow:hidden;
