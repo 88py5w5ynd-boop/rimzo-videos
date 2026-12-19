@@ -309,17 +309,17 @@ function boot(canvas, heroEl) {
     const narrow = w / h < 1.0;
     layoutNarrow = narrow;
     const tall = h > 620;
-    const s = narrow ? 0.56 : (tall ? 0.9 : 0.8);
+    const s = narrow ? 0.74 : (tall ? 1.08 : 0.95);
     lantern.scale.setScalar(s);
-    lantern.position.y = narrow ? 2.25 : 1.5;
+    lantern.position.y = narrow ? 2.6 : 1.55;
     baseX = 0;
     baseY = narrow ? 1.2 : 1.15;
     baseZ = narrow ? 9.8 : 8.2;
     camera.position.set(baseX, baseY, baseZ);
-    camera.lookAt(narrow ? 0 : 1.7, narrow ? 2.5 : 1.95, 0);
+    camera.lookAt(narrow ? 0 : 1.8, narrow ? 2.55 : 1.9, 0);
     moonGroup.position.set(narrow ? 1.05 : 3.75, narrow ? 3.7 : 3.55, narrow ? -6.0 : -4.4);
-    moonGroup.scale.setScalar(narrow ? 0.62 : 0.9);
-    arch.position.set(0, narrow ? 1.9 : 1.3, narrow ? -6.8 : -4.8);
+    moonGroup.scale.setScalar(narrow ? 0.66 : 0.95);
+    arch.position.set(0, narrow ? 2.2 : 1.3, narrow ? -6.8 : -4.8);
     arch.scale.setScalar(narrow ? 0.58 : 0.85);
     camera.updateProjectionMatrix();
     updateMoonLight();
@@ -343,12 +343,12 @@ function boot(canvas, heroEl) {
     camera.position.x = baseX + st.tx * 0.75;
     camera.position.y = baseY - st.ty * 0.42 + scrollP * 0.9;
     camera.position.z = baseZ - scrollP * 1.5;
-    camera.lookAt(layoutNarrow ? 0 : 1.7, (layoutNarrow ? 2.5 : 1.95) + scrollP * 0.35, 0);
+    camera.lookAt(layoutNarrow ? 0 : 1.8, (layoutNarrow ? 2.55 : 1.9) + scrollP * 0.35, 0);
 
     if (!st.drag) { st.vel *= 0.93; st.spin += st.vel; }
     lantern.rotation.y = st.spin + Math.sin(t * 0.32) * 0.13 + scrollP * 0.9;
     lantern.rotation.z = Math.sin(t * 0.55) * 0.022;
-    lantern.position.y = (layoutNarrow ? 2.25 : 1.5) + Math.sin(t * 0.85) * 0.05;
+    lantern.position.y = (layoutNarrow ? 2.6 : 1.55) + Math.sin(t * 0.85) * 0.05;
 
     st.pulse *= 0.93;
     glass.emissiveIntensity = 1.35 + Math.sin(t * 1.7) * 0.16 + st.pulse * 1.8;
