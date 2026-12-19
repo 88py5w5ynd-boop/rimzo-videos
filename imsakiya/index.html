@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إمساكية رمضان ١٤٤٨ — الإسكندرية</title>
+<meta name="description" content="إمساكية رمضان ١٤٤٨ هـ للإسكندرية: مواقيت الإمساك والفجر والشروق والظهر والعصر والمغرب والعشاء لكل يوم، عدّاد تنازلي للفطار، حديث اليوم، وإمساكية الشهر كاملة.">
+<meta name="theme-color" content="#07120f">
+<meta property="og:title" content="إمساكية رمضان ١٤٤٨ — الإسكندرية">
+<meta property="og:description" content="مواقيت الصيام والصلاة كل يوم من رمضان، وعدّاد للفطار، وحديث اليوم.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <svg class="brand-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 3.2a9 9 0 1 0 5.2 12.9A7.4 7.4 0 0 1 15.6 3.2Z" fill="currentColor"/></svg>
+      <span>إمساكية رمضان <b>١٤٤٨</b></span>
+    </div>
+    <div class="top-meta">
+      <span class="city">الإسكندرية</span>
+      <span class="clock" id="clock">--:--</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="hero">
+  <canvas id="sky3d" aria-hidden="true"></canvas>
+  <div class="hero-fallback" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><radialGradient id="g1" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffb765" stop-opacity=".55"/><stop offset="100%" stop-color="#ffb765" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="92" r="70" fill="url(#g1)"/><path d="M120 40a52 52 0 1 0 30 74A42 42 0 0 1 120 40Z" fill="#f4e3bd"/></svg>
+  </div>
+  <div class="hero-in">
+    <div class="hero-txt">
+      <p class="kicker">إمساكية رمضان ١٤٤٨ هـ · الإسكندرية</p>
+      <h1 class="hero-title" id="heroTitle">اليوم <b>١</b> من رمضان</h1>
+      <p class="hero-date" id="heroDate">الاثنين ٨ فبراير ٢٠٢٧</p>
+      <div class="cd">
+        <p class="cd-label" id="cdLabel">باقي على الإفطار</p>
+        <div class="cd-clock" id="cdClock"><b>٠٠</b><i>:</i><b>٠٠</b><i>:</i><b>٠٠</b></div>
+        <p class="cd-sub" id="cdSub">المغرب ٥:٤١ م</p>
+      </div>
+      <div class="bar" id="bar"><span id="barFill"></span></div>
+      <p class="hint" id="hint">اسحب الفانوس بإيدك · المشهد بيتحرك مع الماوس والسكرول</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="times">
+  <div class="sec-head">
+    <h2>مواقيت <span id="selDayTxt">اليوم ١</span></h2>
+    <span class="pill" id="nextPill">—</span>
+  </div>
+  <ul class="times" id="timesList"></ul>
+  <p class="note" id="timesNote"></p>
+</section>
+
+<section class="sec wrap" id="hadith">
+  <div class="card hadith">
+    <div class="card-label">حديث اليوم</div>
+    <blockquote id="hadithText">…</blockquote>
+    <div class="hadith-ref" id="hadithRef">…</div>
+  </div>
+</section>
+
+<section class="sec wrap" id="days">
+  <div class="sec-head">
+    <h2>اختار يوم من رمضان</h2>
+    <span class="muted" id="daysHint">اليوم الحالي متعلّم</span>
+  </div>
+  <div class="daynav">
+    <button type="button" class="btn-ghost" id="prevDay">اليوم السابق</button>
+    <button type="button" class="btn-ghost solid" id="todayBtn">اليوم</button>
+    <button type="button" class="btn-ghost" id="nextDay">اليوم التالي</button>
+  </div>
+  <div class="daygrid" id="dayGrid"></div>
+</section>
+
+<section class="sec wrap" id="share">
+  <a class="btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-4-2.5 11 11 0 0 1-2.2-3.4c-.3-.8-.3-1.5 0-2.1.2-.4.6-.9 1-1 .3-.1.7-.1.9.1.2.2.9 1.6 1 1.9.1.3 0 .5-.2.7l-.5.5c-.1.2-.2.3 0 .6.4.7 1 1.4 1.7 1.9.5.3.9.5 1.1.5.2 0 .4-.1.6-.3l.5-.6c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.4.3.7Z" fill="currentColor"/></svg>
+    ابعت إمساكية اليوم على واتساب
+  </a>
+  <button type="button" class="btn-ghost" id="copyBtn">انسخ الإمساكية</button>
+</section>
+
+<section class="sec wrap" id="table">
+  <div class="sec-head">
+    <h2>الإمساكية كاملة</h2>
+    <span class="muted">اسحب الجدول يمين وشمال</span>
+  </div>
+  <div class="tablewrap">
+    <table id="fullTable">
+      <thead>
+        <tr>
+          <th>يوم</th><th>التاريخ</th><th>اليوم</th><th>الإمساك</th><th>الفجر</th><th>الشروق</th><th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">* اليوم ٣٠ احتياطي — رمضان ١٤٤٨ حسب الحساب ٢٩ يوم، ولو دار الإفتاء أعلنت ٣٠ يوم يبقى ليه مواقيت.</p>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <p class="foot-strong">المواقيت محسوبة للإسكندرية (٣١.٢٠٠١، ٢٩.٩١٨٧) بطريقة <span id="methodTxt">الهيئة المصرية العامة للمساحة</span>.</p>
+  <p>المصدر: <a href="https://aladhan.com" target="_blank" rel="noopener">Aladhan</a> — حساب فلكي، مش رؤية. أول يوم رمضان ١٤٤٨ الاثنين ٨ فبراير ٢٠٢٧ حسب تقويم أم القرى، ولو دار الإفتاء أعلنت غير كده خُد بإعلانها.</p>
+  <p class="foot-dim">المواقيت تقريبية، والصلاة في المسجد أولى.</p>
+</footer>
+
+<script src="data.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
