@@ -129,7 +129,7 @@ function renderDay() {
   const title = $('heroTitle');
   const first = days[0];
   if (todayISO() < first.date) {
-    const dd = Math.ceil((instant(first.date, first.imsak) - Date.now()) / 86400000);
+    const dd = Math.round((instant(first.date, first.imsak) - Date.now()) / 86400000);
     title.innerHTML = `باقي <b>${ar(dd)}</b> يوم على رمضان`;
   } else if (isToday()) {
     title.innerHTML = `اليوم <b>${ar(day.d)}</b> من رمضان`;
