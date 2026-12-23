@@ -96,18 +96,16 @@ const FINAL_LINE = 'سنة أولى… وعقبال ما نعدّ السنين �
       const ld = Math.floor(left / 86400000);
       const lh = Math.floor(left / 3600000) % 24;
       const lm = Math.floor(left / 60000) % 60;
-      const d = arabicNumber(ld);
-      const h = arabicNumber(lh);
-      const m = arabicNumber(lm);
-      let txt;
+      const num = (v) => '<span class="n">' + arabicNumber(v) + '</span>';
+      let html;
       if (ld > 0) {
-        txt = 'فاضل ' + d + (ld === 1 ? ' يوم' : ' أيام') + ' و' + h + (lh === 1 ? ' ساعة' : ' ساعات') + ' على سنة كاملة';
+        html = 'فاضل ' + num(ld) + (ld === 1 ? ' يوم و' : ' أيام و') + num(lh) + (lh === 1 ? ' ساعة' : ' ساعات') + ' على سنة كاملة';
       } else if (lh > 0) {
-        txt = 'فاضل ' + h + (lh === 1 ? ' ساعة' : ' ساعات') + ' و' + m + ' دقيقة على سنة كاملة';
+        html = 'فاضل ' + num(lh) + (lh === 1 ? ' ساعة و' : ' ساعات و') + num(lm) + ' دقيقة على سنة كاملة';
       } else {
-        txt = 'فاضل ' + m + ' دقيقة على سنة كاملة';
+        html = 'فاضل ' + num(lm) + ' دقيقة على سنة كاملة';
       }
-      note.textContent = txt;
+      note.innerHTML = html;
     } else {
       note.textContent = 'من ' + arDate(START) + '، وإحنا مع بعض';
     }
