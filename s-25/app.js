@@ -20,9 +20,7 @@ const MEMORIES = [
   { src: 'photos/r07.jpg' },  /* رسمة: بوسة على الخد */
   { src: 'photos/r08.jpg' },  /* حضن في ميّة البحر */
   { src: 'photos/r09.jpg' },  /* ولد وبنت ماسكين إيدين */
-  { src: 'photos/r10.jpg' },  /* ضوء شباك ووردة */
-  { src: 'photos/m01.svg' },  /* فنجانين قهوة */
-  { src: 'photos/m02.svg' }   /* ورد */
+  { src: 'photos/r10.jpg' }   /* ضوء شباك ووردة */
 ];
 
 const FINAL_LINE = 'سنة أولى… وعقبال ما نعدّ السنين كلها';
@@ -119,23 +117,56 @@ const FINAL_LINE = 'سنة أولى… وعقبال ما نعدّ السنين �
    ظهور العناصر مع السكرول
    ============================================================ */
 (function reveals() {
-  const items = document.querySelectorAll('.reveal');
+  const items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!items.length) return;
+
+  const show = (el) => el.classList.add('is-in');
+
   if (!('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('is-in'));
+    items.forEach(show);
     return;
   }
+
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
-          e.target.classList.add('is-in');
+          show(e.target);
           io.unobserve(e.target);
         }
       });
     },
-    { threshold: 0.16, rootMargin: '0px 0px -8% 0px' }
+    { threshold: 0.01, rootMargin: '0px 0px -6% 0px' }
   );
   items.forEach((el) => io.observe(el));
+
+  /* شبكة أمان: أي عنصر دخل الشاشة أو عدّاها يظهر، حتى لو المستخدم وقف في نص الصفحة
+     أو قفز بلينك (hash) أو المتصفح ماسمعش الإيفنت */
+  let raf = 0;
+  function sweep() {
+    raf = 0;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    for (let i = 0; i < items.length; i++) {
+      const el = items[i];
+      if (el.classList.contains('is-in')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.height === 0 && r.width === 0) continue;
+      if (r.top < vh - 24) {
+        show(el);
+        io.unobserve(el);
+      }
+    }
+  }
+  function queue() {
+    if (!raf) raf = requestAnimationFrame(sweep);
+  }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('orientationchange', queue);
+  window.addEventListener('load', queue);
+  queue();
+  window.setTimeout(queue, 700);
+  window.setTimeout(queue, 1800);
 })();
 
 /* ============================================================
@@ -227,7 +258,11 @@ const FINAL_LINE = 'سنة أولى… وعقبال ما نعدّ السنين �
    ============================================================ */
 (function railReveal() {
   const rail = document.getElementById('rail');
-  if (!rail || !('IntersectionObserver' in window)) return;
+  if (!rail) return;
+  if (!('IntersectionObserver' in window)) {
+    rail.classList.add('is-in');
+    return;
+  }
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
@@ -237,9 +272,14 @@ const FINAL_LINE = 'سنة أولى… وعقبال ما نعدّ السنين �
         }
       });
     },
-    { threshold: 0.25 }
+    { threshold: 0.04 }
   );
   io.observe(rail);
+  window.addEventListener('scroll', () => {
+    if (rail.classList.contains('is-in')) return;
+    const r = rail.getBoundingClientRect();
+    if (r.top < (window.innerHeight || 0) - 40) rail.classList.add('is-in');
+  }, { passive: true });
 })();
 
 /* ============================================================
