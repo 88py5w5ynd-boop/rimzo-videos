@@ -385,7 +385,7 @@ function viewCheckout() {
           '<div class="field two">' +
             '<div class="field"><label for="cphone">رقم الموبايل</label><input id="cphone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><div class="err">رقم غير صحيح</div></div>' +
             '<div class="field"><label for="cgov">المحافظة</label><select id="cgov" name="gov">' +
-              RIMZO_GOVS.map(g => '<option value="' + esc(g.name) + '"' + (g.name === App.lastGov ? " selected" : "") + ">" + esc(g.name) + " — " + money(g.cost) + "</option>").join("") +
+              RZ.govs().map(g => '<option value="' + esc(g.name) + '"' + (g.name === App.lastGov ? " selected" : "") + ">" + esc(g.name) + " — " + money(g.cost) + "</option>").join("") +
             "</select><div class=\"err\">اختار المحافظة</div></div>" +
           "</div>" +
           '<div class="field"><label for="caddr">العنوان بالتفصيل</label><input id="caddr" name="address" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"><div class="err">اكتب العنوان</div></div>' +

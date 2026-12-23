@@ -2,66 +2,89 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة تحكم رمزو</title>
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة الإدارة | رمزو</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17130f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/admin.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317130f'/><text x='32' y='44' font-size='34' font-family='Tahoma' fill='%23f7f2ea' text-anchor='middle'>ر</text></svg>">
 </head>
 <body class="adm">
 
-<!-- شاشة الدخول -->
+<!-- ===== شاشة الدخول ===== -->
 <div class="login-wrap" id="loginWrap">
-  <form class="login" id="loginForm">
-    <a class="logo"><span data-store-name>رمزو</span><span>RIMZO</span></a>
-    <p>لوحة تحكم المتجر — دخول الأدمن</p>
-    <div class="field">
-      <label for="pass">كلمة السر</label>
-      <input id="pass" type="password" placeholder="••••••••" autocomplete="current-password">
+  <form class="login" id="loginForm" autocomplete="off">
+    <div class="login-brand">
+      <span class="mark">ر</span>
+      <div>
+        <strong data-store-name>رمزو</strong>
+        <small>لوحة الإدارة</small>
+      </div>
     </div>
-    <button class="btn btn-accent" type="submit">دخول</button>
-    <p class="hint">الباسورد الافتراضي: <b>rimzo2026</b> — غيّره من الإعدادات</p>
-    <p class="hint"><a href="index.html" style="text-decoration:underline">← رجوع للمتجر</a></p>
+    <h1>تسجيل الدخول</h1>
+    <p class="muted">صفحة خاصة بصاحب المتجر — مفيش لينك ليها من المتجر.</p>
+    <label class="field">
+      <span>كلمة السر</span>
+      <input id="pass" type="password" inputmode="text" placeholder="••••••••" autocomplete="current-password" required>
+    </label>
+    <button class="btn btn-primary btn-block" type="submit">دخول</button>
+    <p class="login-err" id="loginErr" hidden>كلمة السر غلط، جرب تاني.</p>
+    <p class="hint">الباسورد الافتراضي <b>rimzo2026</b> — غيّره من الإعدادات بعد أول دخول.</p>
   </form>
 </div>
 
-<!-- اللوحة -->
-<div class="adm-shell" id="shell" style="display:none">
-  <aside class="adm-side">
-    <a class="logo"><span data-store-name>رمزو</span><span>ADMIN</span></a>
-    <nav class="adm-nav" id="admNav">
-      <button data-tab="dash" class="on"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/></svg> لوحة التحكم</button>
-      <button data-tab="orders"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg> الأوردرات</button>
-      <button data-tab="products"><svg class="icon" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg> المنتجات</button>
-      <button data-tab="settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12a8 8 0 0 1 .3-2l-1.6-1.3 2-3.4 1.9.8A8 8 0 0 1 9 4.5L9.3 2.4h5.4L15 4.5c.9.4 1.7 1 2.4 1.6l1.9-.8 2 3.4L19.7 10a8 8 0 0 1 0 4l1.6 1.3-2 3.4-1.9-.8a8 8 0 0 1-2.4 1.6l-.3 2.1H9.3L9 19.5a8 8 0 0 1-2.4-1.6l-1.9.8-2-3.4L4.3 14A8 8 0 0 1 4 12z"/></svg> الإعدادات</button>
+<!-- ===== التطبيق ===== -->
+<div class="shell" id="shell" hidden>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="side" id="side">
+    <div class="side-brand">
+      <span class="mark">ر</span>
+      <div>
+        <strong data-store-name>رمزو</strong>
+        <small>لوحة الإدارة</small>
+      </div>
+      <button class="side-x" id="sideClose" aria-label="قفل القائمة">✕</button>
+    </div>
+
+    <nav class="nav" id="nav">
+      <a href="#/dash" data-view="dash"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-6M22 20H2"/></svg></i> نظرة عامة</a>
+      <a href="#/orders" data-view="orders"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg></i> الأوردرات <b class="pill" id="navOrders"></b></a>
+      <a href="#/products" data-view="products"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></i> المنتجات</a>
+      <a href="#/coupons" data-view="coupons"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.6 13.4 12 22l-9-9V4h9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg></i> الكوبونات</a>
+      <a href="#/shipping" data-view="shipping"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 7h11v9H2z"/><path d="M13 10h4l3 3v3h-7z"/><circle cx="6" cy="18.5" r="1.6"/><circle cx="17" cy="18.5" r="1.6"/></svg></i> الشحن والمحافظات</a>
+      <a href="#/customers" data-view="customers"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.5a3.2 3.2 0 0 1 0 6.2M17.5 20a5.6 5.6 0 0 0-2-4.3"/></svg></i> العملاء</a>
+      <a href="#/settings" data-view="settings"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg></i> الإعدادات</a>
+      <a href="#/backup" data-view="backup"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg></i> نسخ احتياطي</a>
     </nav>
-    <div class="foot">
-      <a href="index.html" target="_blank">افتح المتجر ↗</a>
-      <button id="logout">خروج</button>
+
+    <div class="side-foot">
+      <a class="ghost" href="index.html" target="_blank" rel="noopener">افتح المتجر ↗</a>
+      <button class="ghost danger" id="logout">خروج</button>
     </div>
   </aside>
 
-  <main class="adm-main">
-    <div class="adm-top">
-      <div>
-        <h1 id="tabTitle">لوحة التحكم</h1>
-        <p class="sub" id="tabSub">ملخص المتجر النهاردة</p>
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn burger" id="burger" aria-label="القائمة">☰</button>
+      <div class="topbar-t">
+        <h1 id="viewTitle">نظرة عامة</h1>
+        <p id="viewSub">ملخص المتجر</p>
       </div>
-      <div id="topActions"></div>
-    </div>
-    <div id="admBody"></div>
+      <div class="topbar-actions" id="topActions"></div>
+    </header>
+    <div class="view" id="view"></div>
   </main>
 </div>
 
-<!-- مودال -->
-<div class="modal" id="modal">
+<div class="modal" id="modal" hidden>
   <div class="modal-bg" data-close></div>
-  <div class="modal-box" id="modalBox"></div>
+  <div class="modal-box" id="modalBox" role="dialog" aria-modal="true"></div>
 </div>
+<div class="toasts" id="toasts"></div>
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/store.js"></script>

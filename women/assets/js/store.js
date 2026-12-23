@@ -13,6 +13,8 @@ const RZ = (function () {
     return {
       products: clone(RIMZO_PRODUCTS),
       orders: [],
+      coupons: clone(typeof RIMZO_COUPONS !== "undefined" ? RIMZO_COUPONS : {}),
+      govs: clone(typeof RIMZO_GOVS !== "undefined" ? RIMZO_GOVS : []),
       cart: [],
       wishlist: [],
       coupon: null,
@@ -32,6 +34,8 @@ const RZ = (function () {
     // لو المنتجات الافتراضية اتحدثت في data.js، ضيف الجديد من غير ما تمسح تعديلات الأدمن
     if (!state.products || !state.products.length) state.products = clone(RIMZO_PRODUCTS);
     if (!state.settings) state.settings = Object.assign({}, RIMZO_DEFAULT_SETTINGS);
+    if (!state.coupons) state.coupons = clone(typeof RIMZO_COUPONS !== "undefined" ? RIMZO_COUPONS : {});
+    if (!state.govs || !state.govs.length) state.govs = clone(typeof RIMZO_GOVS !== "undefined" ? RIMZO_GOVS : []);
     return state;
   }
 
@@ -114,7 +118,7 @@ const RZ = (function () {
     const s = load();
     const c = code ? String(code).trim().toUpperCase() : "";
     if (!c) { s.coupon = null; save(); return { ok: true, coupon: null }; }
-    const rule = RIMZO_COUPONS[c];
+    const rule = (load().coupons || {})[c];
     if (!rule) return { ok: false, msg: "الكود مش صحيح" };
     const sub = subtotal();
     if (sub < (rule.min || 0)) return { ok: false, msg: "الكود بيشتغل على أوردر فوق " + money(rule.min) };
@@ -125,7 +129,7 @@ const RZ = (function () {
 
   function couponRule() {
     const s = load();
-    return s.coupon ? RIMZO_COUPONS[s.coupon] : null;
+    return s.coupon ? (s.coupons || {})[s.coupon] : null;
   }
 
   /* ---------- الحسابات ---------- */
@@ -147,7 +151,7 @@ const RZ = (function () {
     const rule = couponRule();
     if (rule && rule.type === "shipping") return 0;
     if (subtotal() - discount() >= s.settings.freeShip) return 0;
-    const g = RIMZO_GOVS.find(x => x.name === govName);
+    const g = (s.govs || []).find(x => x.name === govName);
     return g ? g.cost : 60;
   }
 
@@ -217,6 +221,47 @@ const RZ = (function () {
     save();
   }
 
+  /* ---------- الكوبونات والمحافظات ---------- */
+  function coupons() { return load().coupons || {}; }
+  function setCouponRule(code, rule) {
+    const s = load();
+    s.coupons = s.coupons || {};
+    s.coupons[String(code).trim().toUpperCase()] = rule;
+    save();
+  }
+  function deleteCouponRule(code) {
+    const s = load();
+    if (s.coupons) delete s.coupons[String(code).trim().toUpperCase()];
+    if (s.coupon === String(code).trim().toUpperCase()) s.coupon = null;
+    save();
+  }
+
+  function govs() { return load().govs || []; }
+  function setGov(name, cost) {
+    const s = load();
+    s.govs = s.govs || [];
+    const g = s.govs.find(x => x.name === name);
+    if (g) g.cost = Number(cost) || 0; else s.govs.push({ name: name, cost: Number(cost) || 0 });
+    save();
+  }
+  function deleteGov(name) {
+    const s = load();
+    s.govs = (s.govs || []).filter(x => x.name !== name);
+    save();
+  }
+
+  /* ---------- نسخ احتياطي ---------- */
+  function exportState() {
+    const s = load();
+    return JSON.stringify({ v: 1, key: KEY, exportedAt: new Date().toISOString(), data: s }, null, 2);
+  }
+  function importState(obj) {
+    const incoming = obj && obj.data ? obj.data : obj;
+    if (!incoming || !Array.isArray(incoming.products)) throw new Error("ملف غير صالح");
+    state = Object.assign(defaults(), incoming);
+    save();
+  }
+
   function resetAll() {
     state = defaults();
     save();
@@ -233,6 +278,9 @@ const RZ = (function () {
     subtotal: subtotal, discount: discount, shippingCost: shippingCost, total: total,
     orders: orders, createOrder: createOrder, order: order,
     setOrderStatus: setOrderStatus, deleteOrder: deleteOrder,
+    coupons: coupons, setCouponRule: setCouponRule, deleteCouponRule: deleteCouponRule,
+    govs: govs, setGov: setGov, deleteGov: deleteGov,
+    exportState: exportState, importState: importState,
     settings: settings, saveSettings: saveSettings, resetAll: resetAll
   };
 })();
