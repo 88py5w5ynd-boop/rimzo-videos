@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رمزو | ملابس رجالي — كل الأنواع</title>
+<meta name="description" content="رمزو — متجر ملابس رجالي: تيشيرتات، بولو، قمصان، هودي، سويت شيرت، بناطيل، شورتات، ترنجات، جاكيتات، بالطو، بدل، أحذية، أحزمة وكابات. شحن لكل محافظات مصر ودفع عند الاستلام.">
+<meta name="theme-color" content="#f7f2ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317130f'/><text x='32' y='44' font-size='34' font-family='Tahoma' fill='%23f7f2ea' text-anchor='middle'>ر</text></svg>">
+</head>
+<body class="has-mbar">
+
+<!-- شريط الإعلان -->
+<div class="announce">
+  <span>شحن مجاني للأوردرات فوق <b>٧٥٠ ج</b></span>
+  <span class="dot"></span>
+  <span>استبدال واسترجاع <b>١٤ يوم</b></span>
+  <span class="dot"></span>
+  <span>دفع عند الاستلام</span>
+</div>
+
+<!-- الهيدر -->
+<header class="hdr">
+  <div class="wrap hdr-main">
+    <button class="icon-btn menu-btn" data-act="drawer-open" aria-label="القائمة">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="logo" href="#/"><span data-store-name>رمزو</span><span>RIMZO</span></a>
+    <nav class="nav">
+      <a href="#/shop">كل المنتجات</a>
+      <a href="#/shop/tops">ملابس علوية</a>
+      <a href="#/shop/bottoms">بناطيل وشورتات</a>
+      <a href="#/shop/outer">جاكيتات وبالطو</a>
+      <a href="#/shop/shoes">أحذية</a>
+      <a href="#/shop/acc">إكسسوارات</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="icon-btn" data-act="search-open" aria-label="بحث">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a class="icon-btn" href="#/wishlist" aria-label="المفضلة">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.4A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 7 3.6C19 15.4 12 20 12 20z"/></svg>
+        <span class="count" data-wish-count style="display:none">0</span>
+      </a>
+      <a class="icon-btn" href="#/cart" aria-label="السلة">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg>
+        <span class="count" data-cart-count style="display:none">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- درج القائمة -->
+<div class="drawer" id="drawer">
+  <div class="drawer-bg" data-act="drawer-close"></div>
+  <aside class="drawer-panel">
+    <div class="drawer-head">
+      <a class="logo" href="#/"><span data-store-name>رمزو</span><span>RIMZO</span></a>
+      <button class="icon-btn" data-act="drawer-close" aria-label="إغلاق">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <a href="#/shop" data-act="drawer-close">كل المنتجات</a>
+    <a href="#/shop/tops" data-act="drawer-close">ملابس علوية <small>تيشيرت · بولو · قميص · هودي</small></a>
+    <a href="#/shop/bottoms" data-act="drawer-close">بناطيل وشورتات <small>جينز · شينو · ترنج</small></a>
+    <a href="#/shop/outer" data-act="drawer-close">جاكيتات وبالطو <small>جاكيت · بالطو · بدلة</small></a>
+    <a href="#/shop/shoes" data-act="drawer-close">أحذية <small>سنيكرز · كلاسيك · صنادل</small></a>
+    <a href="#/shop/acc" data-act="drawer-close">إكسسوارات <small>أحزمة · كابات · شرابات</small></a>
+    <a href="#/track" data-act="drawer-close">تتبع أوردر</a>
+    <a href="admin.html" style="margin-top:auto;border:0;color:var(--muted);font-size:14px">لوحة تحكم المتجر</a>
+  </aside>
+</div>
+
+<!-- البحث -->
+<div class="search-bar" id="search">
+  <div class="search-inner">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:24px">
+      <button class="icon-btn" data-act="search-close" aria-label="إغلاق البحث">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form class="search-field" id="searchForm">
+      <svg class="icon" viewBox="0 0 24 24" style="width:26px;height:26px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" placeholder="بتدور على إيه؟" autocomplete="off">
+      <button class="btn btn-sm" type="submit">دوّر</button>
+    </form>
+    <p class="search-hint">أكتر بحث:</p>
+    <div class="search-tags">
+      <button data-act="search-tag" data-v="هودي">هودي</button>
+      <button data-act="search-tag" data-v="تيشيرت">تيشيرت</button>
+      <button data-act="search-tag" data-v="فستان">فستان</button>
+      <button data-act="search-tag" data-v="سنيكرز">سنيكرز</button>
+      <button data-act="search-tag" data-v="كاب">كاب</button>
+    </div>
+  </div>
+</div>
+
+<!-- الصفحات -->
+<main id="app"></main>
+
+<!-- الفوتر -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <a class="logo" href="#/" style="margin-bottom:12px"><span data-store-name>رمزو</span><span>RIMZO</span></a>
+        <p>ملابس يومية بأسعار منطقية وخامات تستحمل. بنختار كل قطعة قبل ما تنزل المتجر.</p>
+        <div class="pay">
+          <span>دفع عند الاستلام</span><span>فودافون كاش</span><span>إنستاباي</span>
+        </div>
+      </div>
+      <div>
+        <h4>المتجر</h4>
+        <a href="#/shop">كل المنتجات</a>
+        <a href="#/shop/tops">ملابس علوية</a>
+        <a href="#/shop/bottoms">بناطيل وشورتات</a>
+        <a href="#/shop/outer">جاكيتات وبالطو</a>
+        <a href="#/shop/shoes">أحذية</a>
+        <a href="#/shop/acc">إكسسوارات</a>
+      </div>
+      <div>
+        <h4>مساعدة</h4>
+        <a href="#/track">تتبع أوردر</a>
+        <a href="#/cart">السلة</a>
+        <a href="#/wishlist">المفضلة</a>
+        <a href="#/" data-wa target="_blank" rel="noopener">كلمنا على واتساب</a>
+      </div>
+      <div>
+        <h4>السياسات</h4>
+        <a href="#/">الشحن والتوصيل</a>
+        <a href="#/">الاستبدال والاسترجاع</a>
+        <a href="#/">الخصوصية</a>
+        <a href="admin.html">لوحة التحكم</a>
+      </div>
+    </div>
+    <div class="ftr-bottom">
+      <span>© ٢٠٢٦ رمزو — كل الحقوق محفوظة</span>
+      <span>الأسعار بالجنيه المصري وشاملة الضريبة</span>
+    </div>
+  </div>
+</footer>
+
+<!-- شريط الموبايل -->
+<nav class="mobile-bar">
+  <a href="#/">
+    <svg class="icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+    <span>الرئيسية</span>
+  </a>
+  <a href="#/shop">
+    <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <span>المتجر</span>
+  </a>
+  <a href="#/wishlist">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.4A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 7 3.6C19 15.4 12 20 12 20z"/></svg>
+    <span>المفضلة</span>
+    <span class="count" data-wish-count style="display:none">0</span>
+  </a>
+  <a href="#/cart">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg>
+    <span>السلة</span>
+    <span class="count" data-cart-count style="display:none">0</span>
+  </a>
+</nav>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
