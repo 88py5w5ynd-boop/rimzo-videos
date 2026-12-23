@@ -78,6 +78,7 @@ main{position:relative;z-index:1}
 
 /* ============ hero ============ */
 .hero{
+  min-height:100vh;
   min-height:100svh;
   display:flex;align-items:center;justify-content:center;
   padding:max(2.4rem, env(safe-area-inset-top)) 1.25rem 3.5rem;
@@ -178,6 +179,7 @@ main{position:relative;z-index:1}
 
 /* ============ wish ============ */
 .wish{
+  min-height:88vh;
   min-height:88svh;
   display:flex;align-items:center;justify-content:center;
   padding:4rem 1.25rem;
@@ -447,6 +449,7 @@ main{position:relative;z-index:1}
 
 /* ============ final ============ */
 .final{
+  min-height:92vh;
   min-height:92svh;
   display:flex;align-items:center;justify-content:center;
   padding:4rem 1.25rem 5rem;
