@@ -74,9 +74,12 @@ main{position:relative;z-index:1}
 }
 .h2--big{font-size:clamp(1.75rem,7.6vw,3rem);line-height:1.5}
 
-.reveal{transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.reveal{transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:var(--d,0s)}
 .js .reveal{opacity:0;transform:translateY(18px)}
 .js .reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .js .reveal{opacity:1 !important;transform:none !important}
+}
 
 /* ============ hero ============ */
 .hero{
