@@ -446,7 +446,7 @@ var RIMZO_ADMIN_ACCENT = "#1f6f5c";
         var cat = (RIMZO_CATS.find(function (c) { return c.id === p.cat; }) || {}).name || p.cat;
         return "<tr>" +
           '<td data-l="المنتج" class="cell-card-top"><div class="cell-main"><img class="thumb" src="' + esc(p.img) + '" alt="" loading="lazy">' +
-            "<div><b>" + esc(p.name) + '</b><small>' + esc(p.id) + "</small></div></div></td>" +
+            "<div><b>" + esc(p.name) + (p.video ? ' <span class="tag" style="font-size:11px">▶ فيديو</span>' : "") + '</b><small>' + esc(p.id) + "</small></div></div></td>" +
           '<td data-l="القسم">' + esc(cat) + '<br><small class="muted">' + esc(p.type) + "</small></td>" +
           '<td data-l="السعر"><b>' + egp(p.price) + "</b>" + (p.oldPrice ? '<br><small class="muted" style="text-decoration:line-through">' + egp(p.oldPrice) + "</small>" : "") + "</td>" +
           '<td data-l="المخزون">' + ((p.stock || 0) <= 5 ? '<span class="tag low">' + num(p.stock) + "</span>" : num(p.stock)) + "</td>" +
@@ -492,6 +492,14 @@ var RIMZO_ADMIN_ACCENT = "#1f6f5c";
           '<input name="img" style="flex:1 1 220px" value="' + esc(p.img) + '" placeholder="assets/img/name.jpg">' +
           '<label class="btn btn-sm" style="cursor:pointer">ارفع صورة<input type="file" id="pFile" accept="image/*" hidden></label>' +
         "</div></div>" +
+        '<div class="field full"><span>فيديو المنتج (اختياري)</span>' +
+          '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' +
+            '<input name="video" style="flex:1 1 220px" value="' + esc(p.video || "") + '" placeholder="assets/video/name.mp4 أو رابط mp4 أو يوتيوب">' +
+            '<label class="btn btn-sm" style="cursor:pointer">ارفع فيديو<input type="file" id="pVidFile" accept="video/mp4,video/webm,video/*" hidden></label>' +
+            '<button type="button" class="btn btn-sm btn-danger" id="pVidClear">مسح</button>' +
+          "</div>" +
+          '<small class="muted small" id="pVidNote">' + (p.video ? "فيه فيديو متسجل للمنتج." : "مفيش فيديو.") + "</small>" +
+        "</div>" +
         '<label class="field full"><span>الوصف</span><textarea name="desc" rows="2">' + esc(p.desc || "") + "</textarea></label>" +
         '<label class="field"><span>الخامة</span><input name="fabric" value="' + esc(p.fabric || "") + '"></label>' +
         '<label class="field"><span>العناية</span><input name="care" value="' + esc(p.care || "") + '"></label>' +
@@ -509,6 +517,19 @@ var RIMZO_ADMIN_ACCENT = "#1f6f5c";
       r.readAsDataURL(f);
     });
     $("#pForm").img.addEventListener("input", function () { $("#pPrev").src = this.value; $("#pPrev").style.opacity = 1; });
+    $("#pVidFile").addEventListener("change", function () {
+      var f = this.files[0]; if (!f) return;
+      if (f.size > 12 * 1024 * 1024) { toast("الفيديو كبير — خليه أقل من ١٢ ميجا أو استخدم رابط", "err"); return; }
+      $("#pVidNote").textContent = "بيرفع الفيديو…";
+      RZMedia.put(f).then(function (key) {
+        $("#pForm").video.value = "local:" + key;
+        $("#pVidNote").textContent = "الفيديو اتحفظ على الجهاز ده (للمعاينة). للنشر على النت حط رابط أو حط الملف في assets/video.";
+        toast("اتحفظ الفيديو على الجهاز", "ok");
+      }).catch(function () { $("#pVidNote").textContent = "مش قدرنا نحفظ الفيديو."; toast("فشل الحفظ", "err"); });
+    });
+    $("#pVidClear").addEventListener("click", function () {
+      $("#pForm").video.value = ""; $("#pVidNote").textContent = "اتمسح — احفظ المنتج.";
+    });
     $("#pSave").addEventListener("click", function () {
       var f = $("#pForm");
       if (!f.name.value.trim()) { toast("اكتب اسم المنتج", "err"); return; }
@@ -527,7 +548,8 @@ var RIMZO_ADMIN_ACCENT = "#1f6f5c";
         stock: Number(f.stock.value) || 0,
         rating: p.rating || 4.5, reviews: p.reviews || 0,
         badge: f.badge.value.trim() || null, featured: !!f.featured.checked,
-        desc: f.desc.value.trim(), fabric: f.fabric.value.trim(), care: f.care.value.trim()
+        desc: f.desc.value.trim(), fabric: f.fabric.value.trim(), care: f.care.value.trim(),
+        video: (f.video.value || "").trim() || null
       };
       RZ.upsertProduct(obj);
       closeModal(); toast("تم الحفظ", "ok"); paintProducts();

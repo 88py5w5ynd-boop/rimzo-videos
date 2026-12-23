@@ -44,7 +44,7 @@ const RIMZO_PRODUCTS = [
     fabric: "كتان مخلوط", care: "غسيل على ٣٠°." },
 
   /* ---------- عبايات ومحجبات ---------- */
-  { id: "w07", cat: "abayas", type: "عبايات", name: "عباية سوداء كلاسيك", price: 1899, oldPrice: null, img: "assets/img/abaya-black.jpg",
+  { id: "w07", cat: "abayas", type: "عبايات", name: "عباية سوداء كلاسيك", price: 1899, oldPrice: null, img: "assets/img/abaya-black.jpg", video: "assets/video/abaya-black.mp4",
     colors: [{ n: "أسود", c: "#151515" }], sizes: ["52", "54", "56", "58", "60"], stock: 11, rating: 4.8, reviews: 47, badge: "الأكثر مبيعًا", featured: true,
     desc: "عباية سوداء بقصة واسعة وقماش نازل، تنفع لكل يوم ومناسبات.",
     fabric: "كريب ياباني", care: "غسيل على ٣٠° ومكوى خفيف." },

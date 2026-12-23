@@ -24,6 +24,7 @@ function pcard(p) {
         badge +
         '<button class="p-fav ' + (fav ? "on" : "") + '" data-act="fav" data-id="' + p.id + '" aria-label="أضف للمفضلة">' + ICONS.heart + "</button>" +
         '<a href="#/product/' + p.id + '"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy"></a>' +
+        (p.video ? '<span class="p-video">▶ فيديو</span>' : "") +
         (p.stock === 0 ? '<div class="p-out">خلص من المخزن</div>' : "") +
         (p.stock > 0 ? '<button class="p-quick" data-act="quick" data-id="' + p.id + '">أضف للسلة</button>' : "") +
       "</div>" +
@@ -240,6 +241,32 @@ function viewShop(catId) {
 /* ============================================================
    صفحة المنتج
    ============================================================ */
+/* فيديو المنتج في المعرض */
+function playProductVideo() {
+  const p = App.cur;
+  if (!p || !p.video) return;
+  const info = videoInfo(p.video);
+  const main = document.getElementById("pMain");
+  if (!info || !main) return;
+  document.querySelectorAll(".p-thumb").forEach(b => b.classList.toggle("on", b.getAttribute("data-act") === "gal-video"));
+  if (info.kind === "yt") {
+    main.innerHTML = '<div class="p-video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/' + info.id +
+      '?rel=0" title="' + esc(p.name) + '" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+    return;
+  }
+  const mk = function (src) {
+    main.innerHTML = '<div class="p-video-wrap"><video id="pVid" src="' + src + '" controls playsinline preload="metadata" poster="' +
+      p.img + '"></video></div>';
+  };
+  if (info.kind === "local") {
+    RZMedia.url(info.key).then(function (u) {
+      if (u) mk(u); else toast("الفيديو المرفوع موجود على الجهاز اللي اترفع منه بس");
+    }).catch(function () { toast("مش قدرنا نفتح الفيديو", "err"); });
+  } else {
+    mk(info.src);
+  }
+}
+
 function viewProduct(id) {
   const p = RZ.product(id);
   if (!p) return '<div class="wrap"><div class="empty">' + ICONS.box + "<h3>المنتج مش موجود</h3><p>يمكن اتشال من المتجر.</p><a class=\"btn\" href=\"#/shop\">ارجع للمتجر</a></div></div>";
@@ -257,7 +284,12 @@ function viewProduct(id) {
         '<a href="#/">الرئيسية</a><span>/</span><a href="#/shop/' + p.cat + '">' + esc(cat ? cat.name : "") + "</a><span>/</span><span>" + esc(p.name) + "</span>" +
       "</div></div>" +
       '<div class="product">' +
-        '<div class="p-gallery"><div class="p-gallery-main"><img src="' + p.img + '" alt="' + esc(p.name) + '"></div></div>' +
+        '<div class="p-gallery"><div class="p-gallery-main" id="pMain"><img src="' + p.img + '" alt="' + esc(p.name) + '"></div>' +
+        (p.video ? '<div class="p-thumbs">' +
+          '<button class="p-thumb on" data-act="gal-img" aria-label="صورة المنتج"><img src="' + p.img + '" alt=""></button>' +
+          '<button class="p-thumb" data-act="gal-video" aria-label="فيديو المنتج"><img src="' + p.img + '" alt=""><span class="play">▶</span></button>' +
+        '</div>' : '') +
+      '</div>' +
         '<div class="p-info">' +
           '<span class="p-type">' + esc(p.type) + (p.badge ? " · " + esc(p.badge) : "") + "</span>" +
           "<h1>" + esc(p.name) + "</h1>" +
@@ -566,6 +598,17 @@ document.addEventListener("click", function (e) {
   const act = el.getAttribute("data-act");
   const v = el.getAttribute("data-v");
 
+  if (act === "gal-img") {
+    const m = document.getElementById("pMain");
+    if (m) {
+      const v = m.querySelector("video");
+      if (v && v.pause) { try { v.pause(); } catch (e) {} }
+      m.innerHTML = '<img src="' + App.cur.img + '" alt="">';
+    }
+    document.querySelectorAll(".p-thumb").forEach(b => b.classList.toggle("on", b.getAttribute("data-act") === "gal-img"));
+    return;
+  }
+  if (act === "gal-video") { playProductVideo(); return; }
   if (act === "fav") {
     e.preventDefault();
     const on = RZ.toggleWish(el.getAttribute("data-id"));

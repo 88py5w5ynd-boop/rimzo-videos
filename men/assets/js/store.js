@@ -367,3 +367,62 @@ const STATUS_LABELS = {
   delivered: "تم التسليم",
   canceled: "ملغي"
 };
+
+/* ============================================================
+   RZMedia — فيديوهات المنتجات المرفوعة من الجهاز (IndexedDB)
+   ============================================================ */
+const RZMedia = (function () {
+  const DB = "rz_media_v1", ST = "videos";
+  let dbp = null;
+  function db() {
+    if (dbp) return dbp;
+    dbp = new Promise(function (res, rej) {
+      const r = indexedDB.open(DB, 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore(ST); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+    return dbp;
+  }
+  function put(blob) {
+    return db().then(function (d) {
+      return new Promise(function (res, rej) {
+        const key = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const tx = d.transaction(ST, "readwrite");
+        tx.objectStore(ST).put(blob, key);
+        tx.oncomplete = function () { res(key); };
+        tx.onerror = function () { rej(tx.error); };
+      });
+    });
+  }
+  function url(key) {
+    return db().then(function (d) {
+      return new Promise(function (res, rej) {
+        const rq = d.transaction(ST, "readonly").objectStore(ST).get(key);
+        rq.onsuccess = function () { const b = rq.result; res(b ? URL.createObjectURL(b) : ""); };
+        rq.onerror = function () { rej(rq.error); };
+      });
+    });
+  }
+  function del(key) {
+    return db().then(function (d) {
+      return new Promise(function (res) {
+        const tx = d.transaction(ST, "readwrite");
+        tx.objectStore(ST).delete(key);
+        tx.oncomplete = function () { res(true); };
+      });
+    });
+  }
+  return { put: put, url: url, del: del };
+})();
+
+/* فيديو المنتج: ملف مرفوع محليًا، أو يوتيوب، أو رابط mp4 */
+function videoInfo(v) {
+  if (!v) return null;
+  v = String(v).trim();
+  if (!v) return null;
+  if (v.indexOf("local:") === 0) return { kind: "local", key: v.slice(6) };
+  const yt = v.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  if (yt) return { kind: "yt", id: yt[1] };
+  return { kind: "file", src: v };
+}

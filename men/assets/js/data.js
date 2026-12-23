@@ -60,7 +60,7 @@ const RIMZO_PRODUCTS = [
     desc: "قميص دنيم خفيف ينفع لوحده أو فوق تيشيرت. أزرار معدنية وجيبين على الصدر.",
     fabric: "دنيم قطن ١٠٠٪", care: "اغسله لوحده أول مرتين." },
 
-  { id: "m11", cat: "tops", type: "سويت شيرت", name: "سويت شيرت بني", price: 899, oldPrice: null, img: "assets/img/sweat-black.jpg",
+  { id: "m11", cat: "tops", type: "سويت شيرت", name: "سويت شيرت بني", price: 899, oldPrice: null, img: "assets/img/sweat-black.jpg", video: "assets/video/sweat-black.mp4",
     colors: [{ n: "بني", c: "#6b4a34" }], sizes: ["M", "L", "XL", "XXL"], stock: 15, rating: 4.5, reviews: 47, badge: null, featured: true,
     desc: "سويت شيرت بقيادة دائرية وكم طويل، ميلتون قطن دافي من غير كابيشو.",
     fabric: "ميلتون قطن — ٣٠٠ جرام", care: "غسيل مقلوب على ٣٠°." },
