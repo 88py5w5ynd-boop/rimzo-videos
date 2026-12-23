@@ -120,6 +120,10 @@ const FINAL_LINE = 'سنة أولى… وعقبال ما نعدّ السنين �
    ============================================================ */
 (function reveals() {
   const items = document.querySelectorAll('.reveal');
+  /* شبكة أمان: لو أي حاجة وقفت، المحتوى يبان بعد شوية */
+  window.setTimeout(function () {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+  }, 2600);
   if (!('IntersectionObserver' in window)) {
     items.forEach((el) => el.classList.add('is-in'));
     return;
