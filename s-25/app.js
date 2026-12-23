@@ -11,18 +11,18 @@ const FIRST_YEAR = new Date('2026-12-25T00:00:00+02:00');
 
 /* ذكريات السنة: غيّر الصور من فولدر photos/ أو حط لينك صورة في src */
 const MEMORIES = [
-  { label: 'ديسمبر ٢٠٢٥', caption: '', src: 'photos/01.jpg' },
-  { label: 'يناير',        caption: '', src: 'photos/02.jpg' },
-  { label: 'فبراير',       caption: '', src: 'photos/03.jpg' },
-  { label: 'مارس',         caption: '', src: 'photos/04.jpg' },
-  { label: 'أبريل',        caption: '', src: 'photos/05.jpg' },
-  { label: 'مايو',         caption: '', src: 'photos/06.jpg' },
-  { label: 'يونيو',        caption: '', src: 'photos/07.jpg' },
-  { label: 'يوليو',        caption: '', src: 'photos/08.jpg' },
-  { label: 'أغسطس',        caption: '', src: 'photos/09.jpg' },
-  { label: 'سبتمبر',       caption: '', src: 'photos/10.jpg' },
-  { label: 'أكتوبر',       caption: '', src: 'photos/11.jpg' },
-  { label: 'نوفمبر',       caption: '', src: 'photos/12.jpg' }
+  { src: 'photos/m01.svg' },  /* فنجانين قهوة */
+  { src: 'photos/m02.svg' },  /* ورد */
+  { src: 'photos/m03.svg' },  /* قلبين */
+  { src: 'photos/m04.svg' },  /* هلال ونجوم */
+  { src: 'photos/m05.svg' },  /* شباك وضوء */
+  { src: 'photos/m06.svg' },  /* جواب وقلم */
+  { src: 'photos/m07.svg' },  /* مطر على الشباك */
+  { src: 'photos/m08.svg' },  /* شمعة */
+  { src: 'photos/m09.svg' },  /* درب */
+  { src: 'photos/m10.svg' },  /* ساعة رملية */
+  { src: 'photos/m11.svg' },  /* بيت */
+  { src: 'photos/m12.svg' }   /* فرع وورد */
 ];
 
 const FINAL_LINE = 'سنة أولى… وعقبال ما نعدّ السنين كلها';
@@ -120,10 +120,6 @@ const FINAL_LINE = 'سنة أولى… وعقبال ما نعدّ السنين �
    ============================================================ */
 (function reveals() {
   const items = document.querySelectorAll('.reveal');
-  /* شبكة أمان: لو أي حاجة وقفت، المحتوى يبان بعد شوية */
-  window.setTimeout(function () {
-    items.forEach(function (el) { el.classList.add('is-in'); });
-  }, 2600);
   if (!('IntersectionObserver' in window)) {
     items.forEach((el) => el.classList.add('is-in'));
     return;
@@ -184,10 +180,11 @@ const FINAL_LINE = 'سنة أولى… وعقبال ما نعدّ السنين �
     '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.3">' +
     '<path d="M12 20s-7-4.35-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.65-7 9-7 9z"/></svg>';
 
-  MEMORIES.forEach((m) => {
+  MEMORIES.forEach((m, i) => {
     const card = document.createElement('figure');
     card.className = 'card';
     card.style.margin = '0';
+    card.style.setProperty('--i', i);
 
     const peg = document.createElement('span');
     peg.className = 'card__peg';
@@ -203,7 +200,7 @@ const FINAL_LINE = 'سنة أولى… وعقبال ما نعدّ السنين �
     if (m.src) {
       const img = document.createElement('img');
       img.src = m.src;
-      img.alt = m.caption || m.label;
+      img.alt = '';
       img.loading = 'lazy';
       img.addEventListener('load', () => {
         ph.remove();
@@ -214,22 +211,35 @@ const FINAL_LINE = 'سنة أولى… وعقبال ما نعدّ السنين �
       photo.appendChild(img);
     }
 
-    const label = document.createElement('figcaption');
-    label.className = 'card__label';
-    label.textContent = m.label;
-    if (m.caption) {
-      const cap = document.createElement('span');
-      cap.className = 'card__cap';
-      cap.textContent = m.caption;
-      label.appendChild(document.createElement('br'));
-      label.appendChild(cap);
-    }
+    const mark = document.createElement('figcaption');
+    mark.className = 'card__mark';
+    mark.innerHTML = '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 21s-8.5-5.4-8.5-11A4.9 4.9 0 0 1 12 6.9 4.9 4.9 0 0 1 20.5 10c0 5.6-8.5 11-8.5 11z"/></svg>';
 
     card.appendChild(peg);
     card.appendChild(photo);
-    card.appendChild(label);
+    card.appendChild(mark);
     rail.appendChild(card);
   });
+})();
+
+/* ============================================================
+   دخول البولارويدات واحد ورا التاني
+   ============================================================ */
+(function railReveal() {
+  const rail = document.getElementById('rail');
+  if (!rail || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          rail.classList.add('is-in');
+          io.disconnect();
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+  io.observe(rail);
 })();
 
 /* ============================================================
