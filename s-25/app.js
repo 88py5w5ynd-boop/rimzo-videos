@@ -20,7 +20,7 @@ const MEMORIES = [
   { src: 'photos/r07.jpg' },  /* رسمة: بوسة على الخد */
   { src: 'photos/r08.jpg' },  /* حضن في ميّة البحر */
   { src: 'photos/r09.jpg' },  /* ولد وبنت ماسكين إيدين */
-  { src: 'photos/m03.svg' },  /* قلبين */
+  { src: 'photos/r10.jpg' },  /* ضوء شباك ووردة */
   { src: 'photos/m01.svg' },  /* فنجانين قهوة */
   { src: 'photos/m02.svg' }   /* ورد */
 ];
