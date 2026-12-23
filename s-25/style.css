@@ -110,7 +110,7 @@ main{position:relative;z-index:1}
   letter-spacing:.55em;
   text-transform:uppercase;
   color:var(--gold-soft);
-  margin-top:1.1rem;
+  margin-top:1.5rem;
   padding-right:.55em;
 }
 
@@ -156,6 +156,11 @@ main{position:relative;z-index:1}
   font-size:.86rem;
   color:var(--cream-dim);
   min-height:1.7em;
+}
+.hero__note .n{
+  display:inline-block;
+  margin-inline-start:.16em;
+  margin-inline-end:.04em;
 }
 
 .hero__scroll{
@@ -502,7 +507,12 @@ main{position:relative;z-index:1}
 }
 
 @media (min-width:1024px){
-  .hero__inner{max-width:38rem}
+  .hero__inner{max-width:40rem}
+  .counter{max-width:30rem}
+  .counter__num{font-size:2rem}
+  .counter__label{font-size:.8rem}
+  .hero__note{font-size:1rem}
+  .hero__big{font-size:clamp(6rem,12vw,9.5rem)}
   .card{width:16.5rem}
   .wish{min-height:100svh}
 }
