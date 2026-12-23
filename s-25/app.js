@@ -11,18 +11,18 @@ const FIRST_YEAR = new Date('2026-12-25T00:00:00+02:00');
 
 /* ذكريات السنة: غيّر الصور من فولدر photos/ أو حط لينك صورة في src */
 const MEMORIES = [
+  { src: 'photos/r01.jpg' },  /* بوسة في الشارع بالليل (أبيض وأسود) */
+  { src: 'photos/r02.jpg' },  /* حضن في الغروب تحت الهلال */
+  { src: 'photos/r03.jpg' },  /* كولاج ٣ لقطات رومانسية */
+  { src: 'photos/r04.jpg' },  /* حضن على البحر */
+  { src: 'photos/r05.jpg' },  /* I LOVE YOU ALWAYS على الأرض */
+  { src: 'photos/r06.jpg' },  /* بوسة في المكتبة */
+  { src: 'photos/r07.jpg' },  /* رسمة: بوسة على الخد */
+  { src: 'photos/r08.jpg' },  /* حضن في ميّة البحر */
+  { src: 'photos/r09.jpg' },  /* ولد وبنت ماسكين إيدين */
   { src: 'photos/m01.svg' },  /* فنجانين قهوة */
   { src: 'photos/m02.svg' },  /* ورد */
-  { src: 'photos/m03.svg' },  /* قلبين */
-  { src: 'photos/m04.svg' },  /* هلال ونجوم */
-  { src: 'photos/m05.svg' },  /* شباك وضوء */
-  { src: 'photos/m06.svg' },  /* جواب وقلم */
-  { src: 'photos/m07.svg' },  /* مطر على الشباك */
-  { src: 'photos/m08.svg' },  /* شمعة */
-  { src: 'photos/m09.svg' },  /* درب */
-  { src: 'photos/m10.svg' },  /* ساعة رملية */
-  { src: 'photos/m11.svg' },  /* بيت */
-  { src: 'photos/m12.svg' }   /* فرع وورد */
+  { src: 'photos/m03.svg' }   /* قلبين */
 ];
 
 const FINAL_LINE = 'سنة أولى… وعقبال ما نعدّ السنين كلها';
