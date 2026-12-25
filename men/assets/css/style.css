@@ -740,3 +740,13 @@ p, li, .p-name, .feat p, .sub { text-wrap: pretty; }
 .buybar .bb-price { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .buybar .bb-price b { display: inline-block; font-family: var(--display); font-size: 19px; line-height: 1.15; color: var(--accent); white-space: nowrap; }
 .buybar .bb-price s { font-family: var(--font); font-size: 12.5px; font-weight: 400; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; white-space: nowrap; }
+
+/* جاليري أقصر على الموبايل + شريط يظهر بعد ما زرار الشراء يختفي */
+@media (max-width: 899px) {
+  .p-gallery-main img { aspect-ratio: auto; height: 52vh; max-height: 52vh; }
+  .p-info { padding-top: 10px; }
+  .p-info h1 { margin: 6px 0 6px; }
+  .buybar { pointer-events: none; }
+  .buybar.show { pointer-events: auto; }
+}
+body[data-view="product"] .p-price-lg { display: flex; }

@@ -988,7 +988,18 @@ function reviewsBlock(p) {
 
 function buyBar() {
   var bb = document.querySelector(".buybar");
-  if (bb) bb.classList.add("show");
+  if (!bb) return;
+  var main = document.querySelector('.p-actions [data-act="add-cart"]');
+  if (!main || !("IntersectionObserver" in window)) { bb.classList.add("show"); return; }
+  bb.classList.remove("show");
+  if (window.__bbObs) { window.__bbObs.disconnect(); window.__bbObs = null; }
+  window.__bbObs = new IntersectionObserver(function (entries) {
+    var e = entries[0];
+    if (e.isIntersecting) bb.classList.remove("show");
+    else if (e.boundingClientRect.top < 0) bb.classList.add("show");
+    else bb.classList.remove("show");
+  }, { threshold: 0 });
+  window.__bbObs.observe(main);
 }
 
 
