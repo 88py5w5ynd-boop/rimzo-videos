@@ -291,12 +291,12 @@ const RZ = (function () {
 
 function money(n) {
   const v = Math.round(Number(n) || 0);
-  return arNum(v.toLocaleString("en-US").replace(/,/g, "٬")) + " ج.م";
+  return v.toLocaleString("en-US") + " ج.م";
 }
 
 /* أرقام عربية-هندية للعرض */
 function arNum(s) {
-  return String(s).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  return String(s);
 }
 
 function esc(s) {

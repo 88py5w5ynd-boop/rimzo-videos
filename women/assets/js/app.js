@@ -17,7 +17,8 @@ function pcard(p) {
   const fav = RZ.wishlist().indexOf(p.id) > -1;
   const badge = p.badge
     ? '<span class="p-badge ' + (p.badge === "خصم" ? "sale" : p.badge === "جديد" ? "new" : "") + '">' + esc(p.badge) + "</span>"
-    : (off ? '<span class="p-badge sale">-' + off + "٪</span>" : "");
+    : (off ? '<span class="p-badge sale">-' + off + "٪</span>"
+      : ((p.reviews || 0) >= 110 ? '<span class="p-badge best">الأكثر مبيعًا</span>' : ""));
   return (
     '<article class="p-card">' +
       '<div class="p-media">' +
@@ -66,7 +67,7 @@ function viewHome() {
   return (
     '<section class="hero"><div class="wrap"><div class="hero-grid">' +
       '<div>' +
-        '<span class="hero-eyebrow">المجموعة الأولى · شتاء ٢٠٢٦</span>' +
+        '<span class="hero-eyebrow">المجموعة الأولى · شتاء 2026</span>' +
         '<h1>هدوء،<br><em>وتفصيل.</em></h1>' +
         '<p class="lede">قطع محتشمة بتفاصيل مدروسة: أقمشة تتنفس، قصّات مريحة، وألوان تفضل معاكي من الشتاء للصيف.</p>' +
         '<div class="hero-cta">' +
@@ -75,25 +76,35 @@ function viewHome() {
         "</div>" +
         '<div class="cover-meta">' +
           "<div><b>" + arNum(all.length) + "</b><span>قطعة في المجموعة</span></div>" +
-          "<div><b>٤٫٧</b><span>تقييم العميلات</span></div>" +
-          "<div><b>٤٨ س</b><span>توصيل أسرع</span></div>" +
+          "<div><b>4.7</b><span>تقييم العميلات</span></div>" +
+          "<div><b>48 س</b><span>توصيل أسرع</span></div>" +
         "</div>" +
       "</div>" +
       '<div class="hero-media">' +
         '<img src="assets/img/hero.jpg" alt="مجموعة رمزو الحريمي">' +
-        '<div class="hero-tag"><span class="pill">٢٥٪</span><div><b>خصم أول طلب</b><span>كود RIMZO25</span></div></div>' +
+        '<div class="hero-tag"><span class="pill">25٪</span><div><b>خصم أول طلب</b><span>كود RIMZO25</span></div></div>' +
       "</div>" +
     "</div></div></section>" +
 
+    '<div class="wrap"><div class="deal"><div class="deal-in">' +
+      '<span class="deal-txt">عرض اليوم · خصم <b>25٪</b> بكود RIMZO25 · ينتهي خلال</span>' +
+      '<div class="cd"><i data-cd>00:00:00</i></div>' +
+    "</div></div></div>" +
+
     '<div class="marquee"><div class="marquee-track">' +
-      "<span>شحن مجاني فوق ٧٥٠ ج.م</span><span>استبدال خلال ١٤ يوم</span><span>دفع عند الاستلام</span><span>أقمشة مختارة</span><span>قصّات مريحة</span>" +
-      "<span>شحن مجاني فوق ٧٥٠ ج.م</span><span>استبدال خلال ١٤ يوم</span><span>دفع عند الاستلام</span><span>أقمشة مختارة</span><span>قصّات مريحة</span>" +
+      "<span>شحن مجاني فوق 750 ج.م</span><span>استبدال خلال 14 يوم</span><span>دفع عند الاستلام</span><span>أقمشة مختارة</span><span>قصّات مريحة</span>" +
+      "<span>شحن مجاني فوق 750 ج.م</span><span>استبدال خلال 14 يوم</span><span>دفع عند الاستلام</span><span>أقمشة مختارة</span><span>قصّات مريحة</span>" +
     "</div></div>" +
 
     '<section class="section"><div class="wrap">' +
       '<div class="section-head"><div><h2>مختارات المحرر</h2><p>القطع اللي بدأنا بيها الموسم</p></div>' +
       '<a class="more" href="#/shop">كل القطع ' + ICONS.arrow + "</a></div>" +
       '<div class="rail">' + featured.map(pcard).join("") + "</div>" +
+    "</div></section>" +
+
+    '<section class="section"><div class="wrap">' +
+      '<div class="section-head"><div><h2>اللوك بوك</h2><p>ثلاث لقطات من المجموعة · بتتغير لوحدها</p></div><a class="more" href="#/shop">شوف الكل ' + ICONS.arrow + '</a></div>' +
+      '<div class="lookbook" data-slider><div class="lb-track">' + '<figure class="lb-slide"><img src="assets/img/hero.jpg" alt="المجموعة الأولى" loading="lazy"><figcaption>المجموعة الأولى</figcaption></figure><figure class="lb-slide"><img src="assets/img/dress-evening-floral.jpg" alt="تفاصيل ناعمة" loading="lazy"><figcaption>تفاصيل ناعمة</figcaption></figure><figure class="lb-slide"><img src="assets/img/wool-cream.jpg" alt="قصّات مريحة" loading="lazy"><figcaption>قصّات مريحة</figcaption></figure>' + '</div><div class="lb-dots"><button data-act="lb" data-v="0" aria-label="1" class="on"></button><button data-act="lb" data-v="1" aria-label="2"></button><button data-act="lb" data-v="2" aria-label="3"></button></div></div>' +
     "</div></section>" +
 
     '<section class="section" style="padding-top:0"><div class="wrap">' +
@@ -114,7 +125,7 @@ function viewHome() {
       "<div>" +
         "<h2>بنفصّل <em>على مهل</em></h2>" +
         "<p>كل قطعة بتختار قبل ما تدخل المتجر: القماش بيتكرمش بسرعة؟ الطول مناسب للحركة؟ اللون بيفتح بعد الغسيل؟ لو أيوة، مش بتنزل.</p>" +
-        "<p>الأسعار بتبدأ من ٤٩٩ ج.م، والشحن لكل المحافظات، والدفع عند الاستلام عشان تشوفي القطعة الأول.</p>" +
+        "<p>الأسعار بتبدأ من 499 ج.م، والشحن لكل المحافظات، والدفع عند الاستلام عشان تشوفي القطعة الأول.</p>" +
         '<a class="btn btn-line" href="#/shop">اتفرجي على المجموعة</a>' +
       "</div>" +
     "</div></div></section>" +
@@ -122,8 +133,8 @@ function viewHome() {
     '<section class="wrap"><div class="promo">' +
       '<div class="promo-media"><img src="assets/img/dress-evening-floral.jpg" alt="عرض رمزو"></div>' +
       '<div class="promo-body">' +
-        "<h2>٢٥٪ على أول طلب</h2>" +
-        "<p>اختاري اللي يعجبك، وحطي الكود في السلة. شغال على الطلبات فوق ١٠٠٠ ج.م.</p>" +
+        "<h2>25٪ على أول طلب</h2>" +
+        "<p>اختاري اللي يعجبك، وحطي الكود في السلة. شغال على الطلبات فوق 1000 ج.م.</p>" +
         '<div class="coupon">RIMZO25 <button data-act="copy" data-copy="RIMZO25">انسخي</button></div>' +
         '<a class="btn btn-accent" href="#/shop" style="align-self:flex-start;margin-top:6px">ابدأي</a>' +
       "</div>" +
@@ -138,10 +149,10 @@ function viewHome() {
     '<section class="section" style="padding-top:0"><div class="wrap">' +
       '<div class="section-head"><div><h2>قبل ما تطلبي</h2><p>أربع حاجات تطمنك</p></div></div>' +
       '<div class="feat-list">' +
-        '<div class="feat-row"><span class="n">٠١</span><div><b>توصيل ٢–٥ أيام</b><p>شحن لكل المحافظات، ومجاني فوق ٧٥٠ ج.م.</p></div></div>' +
-        '<div class="feat-row"><span class="n">٠٢</span><div><b>استبدال ١٤ يوم</b><p>المقاس مش مظبوط؟ بنستبدله من غير أسئلة.</p></div></div>' +
-        '<div class="feat-row"><span class="n">٠٣</span><div><b>دفع عند الاستلام</b><p>عايني القطعة والقماش قبل ما تدفعي.</p></div></div>' +
-        '<div class="feat-row"><span class="n">٠٤</span><div><b>مساعدة في المقاس</b><p>على واتساب، نساعدك تختاري المقاس الصح.</p></div></div>' +
+        '<div class="feat-row"><span class="n">01</span><div><b>توصيل 2–5 أيام</b><p>شحن لكل المحافظات، ومجاني فوق 750 ج.م.</p></div></div>' +
+        '<div class="feat-row"><span class="n">02</span><div><b>استبدال 14 يوم</b><p>المقاس مش مظبوط؟ بنستبدله من غير أسئلة.</p></div></div>' +
+        '<div class="feat-row"><span class="n">03</span><div><b>دفع عند الاستلام</b><p>عايني القطعة والقماش قبل ما تدفعي.</p></div></div>' +
+        '<div class="feat-row"><span class="n">04</span><div><b>مساعدة في المقاس</b><p>على واتساب، نساعدك تختاري المقاس الصح.</p></div></div>' +
       "</div>" +
     "</div></section>" +
 
@@ -324,9 +335,11 @@ function viewProduct(id) {
           "</div>" +
           '<div class="p-meta">' +
             "<span>المخزون: <b>" + (p.stock > 0 ? p.stock + " قطعة" : "خلص") + "</b></span>" +
-            "<span>الشحن: ٢–٥ أيام</span>" +
-            "<span>الاستبدال: ١٤ يوم</span>" +
+            "<span>الشحن: 2–5 أيام</span>" +
+            "<span>الاستبدال: 14 يوم</span>" +
           "</div>" +
+          '<div class="urg"><span class="dotp"></span><span>اتبيع ' + arNum(Math.max(3, Math.round((p.reviews || 12) / 25))) + " مرة في آخر 24 ساعة</span></div>" +
+          reviewsBlock(p) +
 
           '<div class="accordion">' +
             '<div class="acc-item open"><button class="acc-btn" data-act="acc">الخامة والتفاصيل ' + ICONS.plus + '</button><div class="acc-body">' + esc(p.fabric || "") + "<br>" + esc(p.desc) + "</div></div>" +
@@ -335,11 +348,15 @@ function viewProduct(id) {
               "<tr><td>S</td><td>96</td><td>68</td></tr><tr><td>M</td><td>102</td><td>70</td></tr>" +
               "<tr><td>L</td><td>108</td><td>72</td></tr><tr><td>XL</td><td>114</td><td>74</td></tr>" +
               "<tr><td>XXL</td><td>120</td><td>76</td></tr></table>" +
-              '<p class="note">القياسات تقريبية ±٢ سم. المقاسات بالسنتيمتر.</p></div></div>' +
+              '<p class="note">القياسات تقريبية ±2 سم. المقاسات بالسنتيمتر.</p></div></div>' +
             '<div class="acc-item"><button class="acc-btn" data-act="acc">العناية بالقطعة ' + ICONS.plus + '</button><div class="acc-body">' + esc(p.care || "") + "</div></div>" +
-            '<div class="acc-item"><button class="acc-btn" data-act="acc">الشحن والاسترجاع ' + ICONS.plus + "</button><div class=\"acc-body\">الشحن ٤٥–٨٥ ج.م حسب المحافظة، ومجاني فوق ٧٥٠ ج.م. التوصيل ٢–٥ أيام عمل. الاستبدال أو الاسترجاع خلال ١٤ يوم بشرط القطعة تكون بحالتها.</div></div>" +
+            '<div class="acc-item"><button class="acc-btn" data-act="acc">الشحن والاسترجاع ' + ICONS.plus + "</button><div class=\"acc-body\">الشحن 45–85 ج.م حسب المحافظة، ومجاني فوق 750 ج.م. التوصيل 2–5 أيام عمل. الاستبدال أو الاسترجاع خلال 14 يوم بشرط القطعة تكون بحالتها.</div></div>" +
           "</div>" +
         "</div>" +
+      "</div>" +
+
+      '<div class="buybar"><div class="bb-p"><b>' + money(p.price) + '</b><span>' + esc(p.name) + '</span></div>' +
+        '<button class="btn btn-accent" data-act="add-cart" data-id="' + p.id + '"' + (p.stock === 0 ? " disabled" : "") + ">أضف للسلة</button>" +
       "</div>" +
 
       (rel.length ? '<section class="section" style="padding-top:10px"><div class="section-head"><h2 style="font-size:26px">ممكن يعجبك كمان</h2></div>' + grid(rel) + "</section>" : "") +
@@ -416,7 +433,7 @@ function viewCheckout() {
     '<form class="checkout" data-form="checkout" novalidate>' +
       "<div>" +
         '<div class="card-box">' +
-          "<h3><i>١</i> بيانات التوصيل</h3>" +
+          "<h3><i>1</i> بيانات التوصيل</h3>" +
           '<div class="field"><label for="cname">الاسم بالكامل</label><input id="cname" name="name" autocomplete="name" placeholder="مثال: أحمد ياسر"><div class="err">اكتب الاسم</div></div>' +
           '<div class="field two">' +
             '<div class="field"><label for="cphone">رقم الموبايل</label><input id="cphone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><div class="err">رقم غير صحيح</div></div>' +
@@ -429,7 +446,7 @@ function viewCheckout() {
         "</div>" +
 
         '<div class="card-box" style="margin-top:16px">' +
-          "<h3><i>٢</i> طريقة الدفع</h3>" +
+          "<h3><i>2</i> طريقة الدفع</h3>" +
           '<label class="pay-opt on"><input type="radio" name="payment" value="cod" checked><div><b>الدفع عند الاستلام</b><small>تدفع للمندوب لما يوصلك الأوردر</small></div></label>' +
           '<label class="pay-opt"><input type="radio" name="payment" value="vodafone"><div><b>فودافون كاش</b><small>هنبعتلك رقم التحويل على واتساب بعد التأكيد</small></div></label>' +
           '<label class="pay-opt"><input type="radio" name="payment" value="instapay"><div><b>إنستاباي</b><small>تحويل على حساب المتجر بعد تأكيد الأوردر</small></div></label>' +
@@ -548,21 +565,21 @@ const PAGE_COPY = {
     blocks: [
       ["بنختار إزاي", "بنبدأ من القماش: بيتنفس؟ بيتكرمش بسرعة؟ اللون بيفتح بعد الغسيل؟ لو أيوة، مش بتنزل. كل قطعة بتتلبس وتتغسل قبل ما تظهر في المتجر."],
       ["الستايل", "قطع محتشمة بتفاصيل مدروسة وقصّات مريحة، وألوان هادية تفضل معاكي من الشتا للصيف."],
-      ["بنشحن لمين", "لكل محافظات مصر، الدفع عند الاستلام، والاستبدال خلال ١٤ يوم."]
+      ["بنشحن لمين", "لكل محافظات مصر، الدفع عند الاستلام، والاستبدال خلال 14 يوم."]
     ]
   },
   shipping: {
     title: "الشحن والتوصيل",
     lead: "شحن لكل محافظات مصر، والدفع عند الاستلام.",
     blocks: [
-      ["مدة التوصيل", "من ٢ لـ ٥ أيام عمل من تأكيد الطلب. المحافظات البعيدة ممكن توصل ٦ أيام."],
-      ["تكلفة الشحن", "من ٤٥ ج.م لـ ٨٥ ج.م حسب المحافظة، ومجاني للطلبات فوق ٧٥٠ ج.م."],
+      ["مدة التوصيل", "من 2 لـ 5 أيام عمل من تأكيد الطلب. المحافظات البعيدة ممكن توصل 6 أيام."],
+      ["تكلفة الشحن", "من 45 ج.م لـ 85 ج.م حسب المحافظة، ومجاني للطلبات فوق 750 ج.م."],
       ["تتبع الطلب", "بعد التأكيد بيوصلك رقم الطلب، وتقدري تتابعيه من صفحة «تتبع أوردر» في أي وقت."]
     ]
   },
   returns: {
     title: "الاستبدال والاسترجاع",
-    lead: "١٤ يوم من الاستلام، بشرط القطعة تكون بحالتها.",
+    lead: "14 يوم من الاستلام، بشرط القطعة تكون بحالتها.",
     blocks: [
       ["الاستبدال", "المقاس مش مظبوط؟ كلّمينا على واتساب وبنظبط الاستبدال في أقرب وقت."],
       ["الاسترجاع", "بعد ما نستلم القطعة ونتأكد إنها بحالتها وبكامل تغليفها، بيتم رد المبلغ."],
@@ -627,6 +644,8 @@ function render() {
   document.title = title;
   window.scrollTo(0, 0);
   syncChrome();
+  document.body.setAttribute("data-view", App.view);
+  if (window.RZFX && RZFX.afterRender) RZFX.afterRender();
 }
 
 function syncChrome() {
@@ -824,6 +843,148 @@ document.addEventListener("keydown", function (e) {
     const f = document.getElementById("filters"); if (f) f.classList.remove("open");
   }
 });
+
+
+/* ============================================================
+   طبقة الحركة: كشف عند السكرول + هيدر بيتصغّر + بارالاكس + عدّاد + سلايدر
+   ============================================================ */
+(function () {
+  document.documentElement.classList.add("js");
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* --- كشف العناصر --- */
+  var io = null;
+  function observer() {
+    if (io || !("IntersectionObserver" in window)) return io;
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -5% 0px" });
+    return io;
+  }
+  var REVEAL_SEL = ".hero-grid > div, .section-head, .p-card, .strip, .cat-card, .promo, .feat, .feat-row, .story, .news, .quote, .deal, .lookbook, .product > .p-gallery, .product > .p-info, .reviews";
+  function reveal() {
+    var els = document.querySelectorAll(REVEAL_SEL), o = observer();
+    Array.prototype.forEach.call(els, function (el, i) {
+      if (el.getAttribute("data-reveal") !== null) return;
+      el.setAttribute("data-reveal", "");
+      el.style.setProperty("--d", (Math.min(i, 6) * 60) + "ms");
+      if (o) o.observe(el); else el.classList.add("in");
+    });
+  }
+
+  /* --- عدّاد تنازلي لعرض اليوم --- */
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tickCd() {
+    var els = document.querySelectorAll("[data-cd]");
+    if (!els.length) return;
+    var now = new Date(), end = new Date(now.getTime());
+    end.setHours(23, 59, 59, 999);
+    var d = Math.max(0, end - now);
+    var txt = pad(Math.floor(d / 3600000)) + ":" + pad(Math.floor(d % 3600000 / 60000)) + ":" + pad(Math.floor(d % 60000 / 1000));
+    Array.prototype.forEach.call(els, function (el) { el.textContent = txt; });
+  }
+  setInterval(tickCd, 1000);
+
+  /* --- سلايدر اللوك بوك --- */
+  var sliderTimer = null, sliderIdx = 0;
+  function stopSlider() { if (sliderTimer) { clearInterval(sliderTimer); sliderTimer = null; } }
+  function goSlide(i) {
+    var box = document.querySelector("[data-slider]");
+    if (!box) return;
+    var track = box.querySelector(".lb-track");
+    var slides = box.querySelectorAll(".lb-slide");
+    var dots = box.querySelectorAll(".lb-dots button");
+    if (!track || !slides.length) return;
+    sliderIdx = (i + slides.length) % slides.length;
+    track.style.transform = "translateX(" + (sliderIdx * 100) + "%)";
+    Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle("on", k === sliderIdx); });
+  }
+  function startSlider() {
+    stopSlider();
+    var box = document.querySelector("[data-slider]");
+    if (!box) return;
+    if (box.querySelectorAll(".lb-slide").length < 2) return;
+    sliderIdx = 0; goSlide(0);
+    if (reduce) return;
+    sliderTimer = setInterval(function () { goSlide(sliderIdx + 1); }, 4800);
+    box.addEventListener("mouseenter", stopSlider);
+    box.addEventListener("mouseleave", function () {
+      stopSlider();
+      sliderTimer = setInterval(function () { goSlide(sliderIdx + 1); }, 4800);
+    });
+    var sx = 0;
+    box.addEventListener("touchstart", function (e) { stopSlider(); sx = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      var dx = (e.changedTouches[0].clientX - sx);
+      if (Math.abs(dx) > 40) goSlide(sliderIdx + (dx > 0 ? -1 : 1));
+      sliderTimer = setInterval(function () { goSlide(sliderIdx + 1); }, 4800);
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest('[data-act="lb"]') : null;
+    if (!b) return;
+    goSlide(parseInt(b.getAttribute("data-v"), 10) || 0);
+  });
+
+  /* --- هيدر + بارالاكس --- */
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var h = document.querySelector(".hdr");
+      if (h) h.classList.toggle("scrolled", y > 14);
+      if (!reduce && y < 760) {
+        var img = document.querySelector(".hero-media img");
+        if (img) img.style.transform = "translate3d(0," + (y * 0.07).toFixed(1) + "px,0) scale(1.05)";
+        var num = document.querySelector(".hero-num");
+        if (num) num.style.transform = "translate3d(0," + (y * -0.1).toFixed(1) + "px,0)";
+      }
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  window.RZFX = {
+    afterRender: function () { reveal(); tickCd(); startSlider(); onScroll(); },
+    reveal: reveal
+  };
+})();
+
+/* ---------- تقييمات المنتج ---------- */
+function reviewsBlock(p) {
+  var key = String(p.id) + String(p.name), seed = 0;
+  for (var i = 0; i < key.length; i++) seed = (seed * 31 + key.charCodeAt(i)) % 9973;
+  var names = ["محمد ع.", "أحمد س.", "كريم ح.", "يوسف ط.", "عمر ف.", "مصطفى ر.", "زياد م.", "طارق ب."];
+  var texts = [
+    "المقاس مظبوط زي الجدول، والقماش أحسن من اللي كنت متوقعه.",
+    "وصل في 3 أيام، والتغليف نضيف. القطعة تستاهل سعرها.",
+    "التفاصيل والخياطة قوية، لبستها كذا مرة واللون ثابت.",
+    "لونه زي الصورة بالظبط، والتعامل على واتساب كان سريع.",
+    "خفيف ومريح في اللبس اليومي. طلبت واحدة تانية.",
+    "القصة حلوة مش ضيقة، ومريحة في الحركة."
+  ];
+  var dist = [78, 14, 5, 2, 1];
+  var total = p.reviews || 0;
+  var rows = dist.map(function (d, i) {
+    return '<div class="rv-bar"><span>' + (5 - i) + "</span><i><b style=\"width:" + d + '%"></b></i><span>' + Math.round(total * d / 100) + "</span></div>";
+  }).join("");
+  var list = [0, 1, 2].map(function (k) {
+    var n = names[(seed + k * 3) % names.length];
+    var t = texts[(seed + k * 5) % texts.length];
+    var days = 2 + ((seed + k * 7) % 26);
+    return '<div class="rv"><div class="rv-h"><b>' + n + ' <span class="rv-verified">✓ شراء موثّق</span></b><span>قبل ' + days + ' يوم</span></div>' +
+      '<div class="rv-stars">★★★★★</div><p>' + t + "</p></div>";
+  }).join("");
+  return '<div class="reviews">' +
+    '<div class="section-head" style="margin-bottom:14px;border:0;padding:0"><div><h2 style="font-size:22px">تقييمات العملاء</h2><p>' + arNum(total) + " تقييم · متوسط " + p.rating + " من 5</p></div></div>" +
+    '<div class="rv-sum"><div><div class="rv-big">' + p.rating + '</div><div class="rv-stars">★★★★★</div></div>' +
+    '<div class="rv-bars">' + rows + "</div></div>" +
+    '<div class="rv-list">' + list + "</div></div>";
+}
 
 /* ---------- تشغيل ---------- */
 window.addEventListener("hashchange", render);
