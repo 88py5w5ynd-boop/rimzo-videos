@@ -676,3 +676,8 @@ body { font-size: 16.5px; line-height: 1.7; }
 /* سعر قديم أنضف */
 .p-price, .p-price-lg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .p-price s, .p-price-lg s { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .45; font-size: .58em; font-weight: 500; }
+
+/* رقم الهيرو مايتقصّش على الديسكتوب */
+@media (min-width: 900px) {
+  .hero-num { font-size: clamp(110px, 13.5vw, 168px); inset-inline-end: 26px; inset-block-start: 8px; opacity: .9; }
+}
