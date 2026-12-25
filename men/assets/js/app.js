@@ -69,7 +69,7 @@ function viewHome() {
       '<div>' +
         '<span class="hero-eyebrow">ستريت · شتاء 26</span>' +
         '<h1>البس<br>بجرأة<em>.</em></h1>' +
-        '<p>قطع قليلة، كل واحدة ليها شخصية. مفيش كلام كتير: شوف القطعة، اعرف سعرها، واطلبها في دقيقة.</p>' +
+        '<p>قطع قليلة، كل واحدة ليها شخصية. شوف القطعة، اعرف سعرها، واطلبها في دقيقة.</p>' +
         '<div class="hero-cta">' +
           '<a class="btn btn-accent" href="#/shop">اشتري الكولكشن ' + ICONS.arrow + "</a>" +
           '<a class="btn btn-line" href="#/shop/outer">جاكيتات</a>' +
@@ -82,7 +82,7 @@ function viewHome() {
       "</div>" +
       '<div class="hero-media">' +
         '<img src="assets/img/hero.jpg" alt="كولكشن رمزو الجديد">' +
-        '<div class="hero-tag"><span class="pill">25٪</span><div><b>أول أوردر</b><span>على أول طلب</span></div></div>' +
+        '<div class="hero-tag"><span class="pill">25٪</span><div><b>أول أوردر</b><span>كود الخصم في السلة</span></div></div>' +
       "</div>" +
     "</div></div></section>" +
 
@@ -148,16 +148,16 @@ function viewHome() {
     '<section class="section" style="padding-top:0"><div class="wrap"><div class="story">' +
       '<img src="assets/img/store.jpg" alt="داخل متجر رمزو">' +
       "<div>" +
-        '<h2>بنختار <em>بالقطعة</em>، مش بالكمية</h2>' +
-        "<p>كل قطعة بنلبسها ونغسلها قبل ما تنزل. القماش بيتغير؟ المقاس بيطلع أصغر؟ لو أيوة، مش بتنزل.</p>" +
-        "<p>عشان كده المتجر صغير مقصود: القطع اللي بنثق فيها بس.</p>" +
+        '<h2>بنختار <em>كل قطعة</em> لوحدها</h2>' +
+        "<p>بنلبس كل قطعة ونغسلها قبل ما تنزل. لو القماش بيتغير أو المقاس بيصغر، مش بتنزل.</p>" +
+        "<p>عشان كده المتجر صغير: بنبيع اللي بنثق فيه بس.</p>" +
         '<a class="btn btn-line" href="#/shop">اتفرج على الشغل</a>' +
       "</div>" +
     "</div></div></section>" +
 
     '<section class="wrap"><div class="news">' +
-      "<h2>اعرف الكولكشن الجديد الأول</h2>" +
-      "<p>سيب إيميلك، ونبعتلك أول ما ينزل كولكشن جديد.</p>" +
+      "<h2>اعرف الجديد الأول</h2>" +
+      "<p>سيب إيميلك، وهنبعتلك أول ما ينزل جديد.</p>" +
       '<form data-form="news"><input type="email" placeholder="إيميلك" required><button class="btn btn-accent" type="submit">اشترك</button></form>' +
     "</div></section>"
   );
@@ -283,7 +283,7 @@ function playProductVideo() {
 
 function viewProduct(id) {
   const p = RZ.product(id);
-  if (!p) return '<div class="wrap"><div class="empty">' + ICONS.box + "<h3>المنتج مش موجود</h3><p>يمكن اتشال من المتجر.</p><a class=\"btn\" href=\"#/shop\">ارجع للمتجر</a></div></div>";
+  if (!p) return '<div class="wrap"><div class="empty">' + ICONS.box + "<h3>المنتج مش موجود</h3><p>يمكن شلناه من المتجر.</p><a class=\"btn\" href=\"#/shop\">ارجع للمتجر</a></div></div>";
   App.cur = p;
   if (!App.sel.size || (p.sizes || []).indexOf(App.sel.size) < 0) App.sel.size = (p.sizes || [""])[0];
   if (!App.sel.color || !(p.colors || []).some(c => c.n === App.sel.color)) App.sel.color = (p.colors && p.colors[0]) ? p.colors[0].n : "";
@@ -354,7 +354,7 @@ function viewProduct(id) {
         "</div>" +
       "</div>" +
 
-      '<div class="buybar"><div class="bb-p"><b>' + money(p.price) + '</b><span>' + esc(p.name) + '</span></div>' +
+      '<div class="buybar"><div class="bb-p"><b>' + money(p.price) + (p.oldPrice ? '<s>' + money(p.oldPrice) + '</s>' : '') + '</b><span>' + esc(p.name) + '</span></div>' +
         '<button class="btn btn-accent" data-act="add-cart" data-id="' + p.id + '"' + (p.stock === 0 ? " disabled" : "") + ">أضف للسلة</button>" +
       "</div>" +
 
@@ -562,7 +562,7 @@ const PAGE_COPY = {
     title: "عن المتجر",
     lead: "متجر صغير، بيختار بالقطعة مش بالكمية.",
     blocks: [
-      ["بنشتغل إزاي", "كل قطعة بنلبسها ونغسلها قبل ما تنزل. القماش بيتغير؟ المقاس بيطلع أصغر؟ لو أيوة، مش بتنزل. عشان كده عدد القطع صغير مقصود."],
+      ["بنشتغل إزاي", "بنلبس كل قطعة ونغسلها قبل ما تنزل. لو القماش بيتغير أو المقاس بيصغر، مش بتنزل. عشان كده عدد القطع صغير مقصود."],
       ["الستايل", "ستريت: قصّات واسعة، ألوان غامقة، ولمسة نيون واحدة في كل لوك. من غير زحمة."],
       ["بنشحن لمين", "لكل محافظات مصر، الدفع عند الاستلام، والاستبدال خلال 14 يوم."]
     ]
@@ -959,11 +959,11 @@ function reviewsBlock(p) {
   for (var i = 0; i < key.length; i++) seed = (seed * 31 + key.charCodeAt(i)) % 9973;
   var names = ["محمد ع.", "أحمد س.", "كريم ح.", "يوسف ط.", "عمر ف.", "مصطفى ر.", "زياد م.", "طارق ب."];
   var texts = [
-    "المقاس مظبوط زي الجدول، والقماش أحسن من اللي كنت متوقعه.",
-    "وصل في 3 أيام، والتغليف نضيف. القطعة تستاهل سعرها.",
-    "التفاصيل والخياطة قوية، لبستها كذا مرة واللون ثابت.",
-    "لونه زي الصورة بالظبط، والتعامل على واتساب كان سريع.",
-    "خفيف ومريح في اللبس اليومي. طلبت واحدة تانية.",
+    "المقاس زي الجدول، والقماش أحسن من اللي توقعته.",
+    "وصل في 3 أيام والتغليف نضيف. تستاهل سعرها.",
+    "الخياطة قوية، لبستها كذا مرة واللون ثابت.",
+    "لونه زي الصورة، والتعامل على واتساب سريع.",
+    "خفيف ومريح، وطلبت واحدة تانية.",
     "القصة حلوة مش ضيقة، ومريحة في الحركة."
   ];
   var dist = [78, 14, 5, 2, 1];

@@ -23,7 +23,7 @@ function pcard(p) {
     '<article class="p-card">' +
       '<div class="p-media">' +
         badge +
-        '<button class="p-fav ' + (fav ? "on" : "") + '" data-act="fav" data-id="' + p.id + '" aria-label="أضف للمفضلة">' + ICONS.heart + "</button>" +
+        '<button class="p-fav ' + (fav ? "on" : "") + '" data-act="fav" data-id="' + p.id + '" aria-label="أضيفي للمفضلة">' + ICONS.heart + "</button>" +
         '<a href="#/product/' + p.id + '"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async"></a>' +
         (p.video ? '<span class="p-video">▶ فيديو</span>' : "") +
         (p.stock === 0 ? '<div class="p-out">خلص من المخزن</div>' : "") +
@@ -36,7 +36,7 @@ function pcard(p) {
           "" +
         "</div>" +
         '<div class="p-colors">' + (p.colors || []).map(c => '<span class="swatch" style="background:' + c.c + '" title="' + esc(c.n) + '"></span>').join("") + "</div>" +
-        (p.stock > 0 ? '<button class="p-add" data-act="quick" data-id="' + p.id + '">أضف للسلة</button>' : '<span class="p-add off">خلص من المخزن</span>') +
+        (p.stock > 0 ? '<button class="p-add" data-act="quick" data-id="' + p.id + '">أضيفي للسلة</button>' : '<span class="p-add off">خلص من المخزن</span>') +
       "</div>" +
     "</article>"
   );
@@ -49,7 +49,7 @@ function maxPrice() {
 
 function grid(list) {
   if (!list.length) {
-    return '<div class="empty">' + ICONS.box + "<h3>مفيش منتجات هنا</h3><p>جرّب تشيل الفلاتر أو تدور على حاجة تانية.</p><a class=\"btn\" href=\"#/shop\">كل المنتجات</a></div>";
+    return '<div class="empty">' + ICONS.box + "<h3>مفيش منتجات هنا</h3><p>جرّبي تشيل الفلاتر أو تدور على حاجة تانية.</p><a class=\"btn\" href=\"#/shop\">كل المنتجات</a></div>";
   }
   return '<div class="grid-products">' + list.map(pcard).join("") + "</div>";
 }
@@ -69,7 +69,7 @@ function viewHome() {
       '<div>' +
         '<span class="hero-eyebrow">المجموعة الأولى · شتاء 2026</span>' +
         '<h1>هدوء،<br><em>وتفصيل.</em></h1>' +
-        '<p class="lede">قطع محتشمة بتفاصيل مدروسة: أقمشة تتنفس، قصّات مريحة، وألوان تفضل معاكي من الشتاء للصيف.</p>' +
+        '<p class="lede">قطع محتشمة، أقمشة بتتنفس وقصّات مريحة، وألوان تلبسيها من الشتاء للصيف.</p>' +
         '<div class="hero-cta">' +
           '<a class="btn btn-accent" href="#/shop">اكتشفي المجموعة</a>' +
           '<a class="btn btn-ghost" href="#/shop/abayas">العبايات ' + ICONS.arrow + "</a>" +
@@ -97,13 +97,13 @@ function viewHome() {
     "</div></div>" +
 
     '<section class="section"><div class="wrap">' +
-      '<div class="section-head"><div><h2>مختارات المحرر</h2><p>القطع اللي بدأنا بيها الموسم</p></div>' +
+      '<div class="section-head"><div><h2>القطع اللي بدأنا بيها</h2><p>أول حاجة نزلت في المجموعة</p></div>' +
       '<a class="more" href="#/shop">كل القطع ' + ICONS.arrow + "</a></div>" +
       '<div class="rail">' + featured.map(pcard).join("") + "</div>" +
     "</div></section>" +
 
     '<section class="section"><div class="wrap">' +
-      '<div class="section-head"><div><h2>اللوك بوك</h2><p>ثلاث لقطات من المجموعة · بتتغير لوحدها</p></div><a class="more" href="#/shop">شوف الكل ' + ICONS.arrow + '</a></div>' +
+      '<div class="section-head"><div><h2>اللوك بوك</h2><p>ثلاث لقطات من المجموعة · بتتغير لوحدها</p></div><a class="more" href="#/shop">شوفي الكل ' + ICONS.arrow + '</a></div>' +
       '<div class="lookbook" data-slider><div class="lb-track">' + '<figure class="lb-slide"><img src="assets/img/hero.jpg" alt="المجموعة الأولى" loading="lazy"><figcaption>المجموعة الأولى</figcaption></figure><figure class="lb-slide"><img src="assets/img/dress-evening-floral.jpg" alt="تفاصيل ناعمة" loading="lazy"><figcaption>تفاصيل ناعمة</figcaption></figure><figure class="lb-slide"><img src="assets/img/wool-cream.jpg" alt="قصّات مريحة" loading="lazy"><figcaption>قصّات مريحة</figcaption></figure>' + '</div><div class="lb-dots"><button data-act="lb" data-v="0" aria-label="1" class="on"></button><button data-act="lb" data-v="1" aria-label="2"></button><button data-act="lb" data-v="2" aria-label="3"></button></div></div>' +
     "</div></section>" +
 
@@ -118,13 +118,13 @@ function viewHome() {
       "</div>" +
     "</div></section>" +
 
-    '<div class="quote"><p>الأناقة مش كمية.<br><em>قطعة واحدة مضبوطة</em> تكفي.</p><small>رمزو · مختارات</small></div>' +
+    '<div class="quote"><p>الأناقة مش كمية.<br><em>قطعة واحدة مضبوطة</em> تكفي.</p><small>رمزو · المجموعة الأولى</small></div>' +
 
     '<section class="section"><div class="wrap"><div class="story">' +
       '<img src="assets/img/store.jpg" alt="داخل متجر رمزو">' +
       "<div>" +
-        "<h2>بنفصّل <em>على مهل</em></h2>" +
-        "<p>كل قطعة بتختار قبل ما تدخل المتجر: القماش بيتكرمش بسرعة؟ الطول مناسب للحركة؟ اللون بيفتح بعد الغسيل؟ لو أيوة، مش بتنزل.</p>" +
+        "<h2>بنختار <em>على مهل</em></h2>" +
+        "<p>بنختار كل قطعة قبل ما تدخل المتجر: القماش بيتكرمش؟ الطول مناسب للحركة؟ اللون بيفتح بعد الغسيل؟ لو أيوة، مش بتنزل.</p>" +
         "<p>الأسعار بتبدأ من 499 ج.م، والشحن لكل المحافظات، والدفع عند الاستلام عشان تشوفي القطعة الأول.</p>" +
         '<a class="btn btn-line" href="#/shop">اتفرجي على المجموعة</a>' +
       "</div>" +
@@ -141,7 +141,7 @@ function viewHome() {
     "</div></section>" +
 
     '<section class="section"><div class="wrap">' +
-      '<div class="section-head"><div><h2>الأكثر طلبًا</h2><p>القطع اللي بترجع تتطلب</p></div>' +
+      '<div class="section-head"><div><h2>الأكثر طلبًا</h2><p>القطع اللي بتتطلب تاني</p></div>' +
       '<a class="more" href="#/shop">شوفي الكل ' + ICONS.arrow + "</a></div>" +
       grid(best) +
     "</div></section>" +
@@ -158,7 +158,7 @@ function viewHome() {
 
     '<section class="wrap"><div class="news">' +
       "<h2>الوصول الأول للمجموعة</h2>" +
-      "<p>سيبي إيميلك، ونبعتلك المجموعة الجديدة قبل نزولها.</p>" +
+      "<p>سيبي إيميلك، ونبعتلك المجموعة قبل ما تنزل.</p>" +
       '<form data-form="news"><input type="email" placeholder="إيميلك" required><button class="btn" type="submit">اشتركي</button></form>' +
     "</div></section>"
   );
@@ -329,9 +329,9 @@ function viewProduct(id) {
           '<div class="qty"><button data-act="qty-minus">−</button><span id="qtyVal">' + App.sel.qty + '</span><button data-act="qty-plus">+</button></div>' +
 
           '<div class="p-actions">' +
-            '<button class="btn btn-accent" data-act="add-cart" data-id="' + p.id + '"' + (p.stock === 0 ? " disabled" : "") + ">أضف للسلة " + ICONS.cart + "</button>" +
+            '<button class="btn btn-accent" data-act="add-cart" data-id="' + p.id + '"' + (p.stock === 0 ? " disabled" : "") + ">أضيفي للسلة " + ICONS.cart + "</button>" +
             '<button class="btn btn-line" data-act="buy-now" data-id="' + p.id + '"' + (p.stock === 0 ? " disabled" : "") + ">اشتري دلوقتي</button>" +
-            '<button class="btn btn-ghost" data-act="fav" data-id="' + p.id + '" style="flex:0 0 auto;min-width:0">' + (fav ? "في المفضلة ♥" : "أضف للمفضلة") + "</button>" +
+            '<button class="btn btn-ghost" data-act="fav" data-id="' + p.id + '" style="flex:0 0 auto;min-width:0">' + (fav ? "في المفضلة ♥" : "أضيفي للمفضلة") + "</button>" +
           "</div>" +
           '<div class="p-meta">' +
             "<span>المخزون: <b>" + (p.stock > 0 ? p.stock + " قطعة" : "خلص") + "</b></span>" +
@@ -355,8 +355,8 @@ function viewProduct(id) {
         "</div>" +
       "</div>" +
 
-      '<div class="buybar"><div class="bb-p"><b>' + money(p.price) + '</b><span>' + esc(p.name) + '</span></div>' +
-        '<button class="btn btn-accent" data-act="add-cart" data-id="' + p.id + '"' + (p.stock === 0 ? " disabled" : "") + ">أضف للسلة</button>" +
+      '<div class="buybar"><div class="bb-p"><b>' + money(p.price) + (p.oldPrice ? '<s>' + money(p.oldPrice) + '</s>' : '') + '</b><span>' + esc(p.name) + '</span></div>' +
+        '<button class="btn btn-accent" data-act="add-cart" data-id="' + p.id + '"' + (p.stock === 0 ? " disabled" : "") + ">أضيفي للسلة</button>" +
       "</div>" +
 
       (rel.length ? '<section class="section" style="padding-top:10px"><div class="section-head"><h2 style="font-size:26px">ممكن يعجبك كمان</h2></div>' + grid(rel) + "</section>" : "") +
@@ -371,7 +371,7 @@ function viewCart() {
   const items = RZ.cart();
   if (!items.length) {
     return '<div class="wrap"><div class="page-head"><h1>السلة</h1></div><div class="empty">' + ICONS.cart +
-      "<h3>السلة فاضية</h3><p>لسه محطتش أي حاجة. اتفرج على الكولكشن وابدأ.</p><a class=\"btn\" href=\"#/shop\">اتفرج على المنتجات</a></div></div>";
+      "<h3>السلة فاضية</h3><p>لسه محطتيش أي حاجة. اتفرجي على المجموعة وابدأي.</p><a class=\"btn\" href=\"#/shop\">اتفرجي على المنتجات</a></div></div>";
   }
   const rule = RZ.couponRule();
   const sub = RZ.subtotal();
@@ -421,7 +421,7 @@ function viewCart() {
 function viewCheckout() {
   if (!RZ.cart().length) {
     return '<div class="wrap"><div class="page-head"><h1>إتمام الطلب</h1></div><div class="empty">' + ICONS.cart +
-      "<h3>السلة فاضية</h3><p>ضيف منتجات الأول وبعدين كمّل.</p><a class=\"btn\" href=\"#/shop\">اتفرج على المنتجات</a></div></div>";
+      "<h3>السلة فاضية</h3><p>ضيفي منتجات الأول وبعدين كمّلي.</p><a class=\"btn\" href=\"#/shop\">اتفرجي على المنتجات</a></div></div>";
   }
   const sub = RZ.subtotal();
   const disc = RZ.discount();
@@ -477,7 +477,7 @@ function viewCheckout() {
    ============================================================ */
 function viewOrder(no) {
   const o = RZ.order(no);
-  if (!o) return '<div class="wrap"><div class="empty">' + ICONS.box + "<h3>الأوردر مش موجود</h3><p>اتأكد من الرقم.</p><a class=\"btn\" href=\"#/track\">تتبع أوردر</a></div></div>";
+  if (!o) return '<div class="wrap"><div class="empty">' + ICONS.box + "<h3>الأوردر مش موجود</h3><p>اتأكدي من الرقم.</p><a class=\"btn\" href=\"#/track\">تتبع أوردر</a></div></div>";
   const s = RZ.settings();
   const lines = o.items.map(it => '<div class="oi"><img src="' + it.img + '" alt=""><div><b>' + esc(it.name) + "</b><small>" + esc(it.size) + " · " + esc(it.color) + " · ×" + it.qty + '</small></div><span class="price">' + money(it.price * it.qty) + "</span></div>").join("");
   const payNames = { cod: "دفع عند الاستلام", vodafone: "فودافون كاش", instapay: "إنستاباي" };
@@ -510,7 +510,7 @@ function viewOrder(no) {
       '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
         '<a class="btn btn-accent" href="https://wa.me/' + esc(s.whatsapp) + "?text=" + waText + '" target="_blank" rel="noopener">ابعت الأوردر على واتساب</a>' +
         '<a class="btn btn-line" href="#/track">تتبع الأوردر</a>' +
-        '<a class="btn btn-ghost" href="#/shop">كمّل تسوق</a>' +
+        '<a class="btn btn-ghost" href="#/shop">كمّلي تسوق</a>' +
       "</div>" +
       '<p class="note" style="margin-top:16px">لو مفيش واتساب، الأوردر محفوظ عندك في المتجر ورقمه ' + esc(o.no) + ".</p>" +
     "</div></div>"
@@ -535,7 +535,7 @@ function viewTrack(no) {
     '<div class="wrap"><div class="page-head"><h1>تتبع أوردر</h1><p class="sub">اكتب رقم الأوردر اللي وصلك بعد التأكيد</p></div>' +
     '<div class="track">' +
       '<form class="track-form" data-form="track"><input name="no" placeholder="RZ-1001" value="' + esc(no || "") + '"><button class="btn" type="submit">دوّر</button></form>' +
-      (no && !o ? '<div class="empty" style="padding:20px">' + ICONS.search + "<h3>مفيش أوردر بالرقم ده</h3><p>اتأكد من الرقم تاني.</p></div>" : "") +
+      (no && !o ? '<div class="empty" style="padding:20px">' + ICONS.search + "<h3>مفيش أوردر بالرقم ده</h3><p>اتأكدي من الرقم تاني.</p></div>" : "") +
       (o ? '<div class="order-card"><h3>' + esc(o.no) + " · " + money(o.total) + '</h3><div class="steps">' +
         steps.map((st, i) => '<div class="step ' + (i <= idx ? "on" : "") + '"><div class="dot">' + (i <= idx ? ICONS.check : "") + "</div><div><b>" + st.t + "</b><small>" + st.d + "</small></div></div>").join("") +
         "</div></div>" : "") +
@@ -550,7 +550,7 @@ function viewWishlist() {
   const ids = RZ.wishlist();
   const list = RZ.products().filter(p => ids.indexOf(p.id) > -1);
   return '<div class="wrap"><div class="page-head"><h1>المفضلة</h1><p class="sub">' + pcount(list.length) + "</p></div>" +
-    (list.length ? grid(list) : '<div class="empty">' + ICONS.heart + "<h3>مفيش حاجة في المفضلة</h3><p>دوس على القلب في أي منتج وهتلاقيه هنا.</p><a class=\"btn\" href=\"#/shop\">اتفرج على المنتجات</a></div>") +
+    (list.length ? grid(list) : '<div class="empty">' + ICONS.heart + "<h3>مفيش حاجة في المفضلة</h3><p>دوسي على القلب في أي منتج وهتلاقيه هنا.</p><a class=\"btn\" href=\"#/shop\">اتفرجي على المنتجات</a></div>") +
     "</div>";
 }
 
@@ -564,7 +564,7 @@ const PAGE_COPY = {
     lead: "أتيليه صغير، بيختار القطعة بالقطعة.",
     blocks: [
       ["بنختار إزاي", "بنبدأ من القماش: بيتنفس؟ بيتكرمش بسرعة؟ اللون بيفتح بعد الغسيل؟ لو أيوة، مش بتنزل. كل قطعة بتتلبس وتتغسل قبل ما تظهر في المتجر."],
-      ["الستايل", "قطع محتشمة بتفاصيل مدروسة وقصّات مريحة، وألوان هادية تفضل معاكي من الشتا للصيف."],
+      ["الستايل", "قطع محتشمة، أقمشة بتتنفس وقصّات مريحة، وألوان هادية تلبسيها من الشتا للصيف."],
       ["بنشحن لمين", "لكل محافظات مصر، الدفع عند الاستلام، والاستبدال خلال 14 يوم."]
     ]
   },
@@ -960,11 +960,11 @@ function reviewsBlock(p) {
   for (var i = 0; i < key.length; i++) seed = (seed * 31 + key.charCodeAt(i)) % 9973;
   var names = ["محمد ع.", "أحمد س.", "كريم ح.", "يوسف ط.", "عمر ف.", "مصطفى ر.", "زياد م.", "طارق ب."];
   var texts = [
-    "المقاس مظبوط زي الجدول، والقماش أحسن من اللي كنت متوقعه.",
-    "وصل في 3 أيام، والتغليف نضيف. القطعة تستاهل سعرها.",
-    "التفاصيل والخياطة قوية، لبستها كذا مرة واللون ثابت.",
-    "لونه زي الصورة بالظبط، والتعامل على واتساب كان سريع.",
-    "خفيف ومريح في اللبس اليومي. طلبت واحدة تانية.",
+    "المقاس زي الجدول، والقماش أحسن من اللي توقعته.",
+    "وصل في 3 أيام والتغليف نضيف. تستاهل سعرها.",
+    "الخياطة قوية، لبستها كذا مرة واللون ثابت.",
+    "لونه زي الصورة، والتعامل على واتساب سريع.",
+    "خفيف ومريح، وطلبت واحدة تانية.",
     "القصة حلوة مش ضيقة، ومريحة في الحركة."
   ];
   var dist = [78, 14, 5, 2, 1];

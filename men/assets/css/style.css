@@ -712,3 +712,30 @@ body { font-size: 16.5px; line-height: 1.7; }
 .p-colors { margin-top: 6px; margin-bottom: 10px; }
 .p-fav { border-radius: 50%; background: rgba(8,8,10,.55); color: var(--ink); }
 .p-card .p-fav { width: 44px; height: 44px; }
+
+/* شريط الشراء: السعر مرة واحدة على الموبايل */
+@media (max-width: 899px) {
+  body[data-view="product"] .p-price-lg { display: none; }
+  body[data-view="product"] { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .buybar .bb-p s { font-family: var(--font); font-size: 12px; font-weight: 400; color: var(--muted); text-decoration: line-through; margin-inline-start: 8px; }
+}
+
+/* الهيرو: مساحة آمنة للنص على كل المقاسات */
+.hero { padding-top: 22px; }
+.hero-eyebrow { display: inline-block; margin-top: 6px; }
+.hero h1 { font-size: clamp(40px, 14vw, 118px); letter-spacing: -1.5px; text-wrap: balance; padding-inline-end: 8px; }
+.hero p { max-width: 40ch; text-wrap: pretty; }
+@media (min-width: 900px) { .hero h1 { letter-spacing: -2px; padding-inline-end: 0; } }
+
+/* نصوص: من غير كلمة لوحدها في آخر سطر */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, .p-name, .feat p, .sub { text-wrap: pretty; }
+
+.acc-body, .acc-body p, .rv, .rv p, .story p, .quote p, .promo-body p, .note, .p-desc, .ci-meta, .sum-row, .order-line, .feat-row p { text-wrap: pretty; }
+
+@media (max-width: 400px) { .p-info h1 { font-size: 25px; } .p-info h1, .hero h1 { text-wrap: balance; } }
+
+/* تلاشي فوق شريط الشراء بدل القطع الحاد */
+@media (max-width: 899px) {
+  .buybar::before { content: ""; position: absolute; inset-block-start: -26px; inset-inline: 0; height: 26px; background: linear-gradient(to top, rgba(8,8,10,.98), rgba(8,8,10,0)); pointer-events: none; }
+}
