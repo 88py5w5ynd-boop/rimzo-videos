@@ -18,7 +18,7 @@ const RIMZO_CATS = [
 
 const RIMZO_PRODUCTS = [
   /* ---------- فساتين ---------- */
-  { id: "w01", cat: "dresses", type: "فساتين سواريه", name: "فستان سواريه أبيض طويل", price: 2899, oldPrice: 3299, img: "assets/img/dress-evening-blue.jpg",
+  { id: "w01", cat: "dresses", type: "فساتين سواريه", name: "فستان سواريه أبيض طويل", price: 2899, oldPrice: 3299, img: "assets/img/dress-white-long.jpg",
     colors: [{ n: "أبيض", c: "#f2eee6" }], sizes: ["S", "M", "L", "XL"], stock: 6, rating: 4.7, reviews: 24, badge: "خصم", featured: true,
     desc: "فستان طويل بأكمام وقصة A، قماش بيتحرك مع الحركة. مناسب للأفراح والمناسبات.",
     fabric: "شيفون مبطن", care: "تنظيف جاف." },
