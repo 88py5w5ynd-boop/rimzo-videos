@@ -65,33 +65,38 @@ function viewHome() {
   return (
     '<section class="hero"><div class="wrap"><div class="hero-grid">' +
       '<div>' +
-        '<span class="hero-eyebrow">كولكشن حريمي ٢٠٢٦</span>' +
-        "<h1>أناقة محتشمة…<br>بتفصيل <em>مختلف</em></h1>" +
-        "<p>فساتين وعبايات وبلوزات بأقمشة مريحة ومقاسات حقيقية. لبس يرضي ذوقك ويستحمل الغسيل.</p>" +
+        '<span class="hero-eyebrow">المجموعة الأولى · شتاء ٢٠٢٦</span>' +
+        '<h1>هدوء،<br><em>وتفصيل.</em></h1>' +
+        '<p class="lede">قطع محتشمة بتفاصيل مدروسة: أقمشة تتنفس، قصّات مريحة، وألوان تفضل معاكي من الشتاء للصيف.</p>' +
         '<div class="hero-cta">' +
-          '<a class="btn btn-accent" href="#/shop">اتفرج على الكولكشن ' + ICONS.arrow + "</a>" +
-          '<a class="btn btn-ghost" href="#/shop/abayas">عبايات ومحجبات</a>' +
+          '<a class="btn btn-accent" href="#/shop">اكتشفي المجموعة</a>' +
+          '<a class="btn btn-ghost" href="#/shop/abayas">العبايات ' + ICONS.arrow + "</a>" +
         "</div>" +
-        '<div class="hero-stats">' +
-          "<div><b>" + all.length + "</b><span>منتج متاح</span></div>" +
-          "<div><b>٤٫٧</b><span>تقييم العملاء</span></div>" +
+        '<div class="cover-meta">' +
+          "<div><b>" + all.length + "</b><span>قطعة في المجموعة</span></div>" +
+          "<div><b>٤٫٧</b><span>تقييم العميلات</span></div>" +
           "<div><b>٤٨ س</b><span>توصيل أسرع</span></div>" +
         "</div>" +
       "</div>" +
       '<div class="hero-media">' +
-        '<img src="assets/img/hero.jpg" alt="كولكشن رمزو حريمي">' +
-        '<div class="hero-tag"><span class="pill">٢٥٪</span><div><b>خصم أول أوردر</b><span>كود RIMZO25</span></div></div>' +
+        '<img src="assets/img/dress-white.jpg" alt="مجموعة رمزو الحريمي">' +
+        '<div class="hero-tag"><span class="pill">٢٥٪</span><div><b>خصم أول طلب</b><span>كود RIMZO25</span></div></div>' +
       "</div>" +
     "</div></div></section>" +
 
     '<div class="marquee"><div class="marquee-track">' +
-      "<span>شحن مجاني فوق ٧٥٠ ج</span><span>استبدال خلال ١٤ يوم</span><span>دفع عند الاستلام</span><span>خامات مختارة</span>" +
-      "<span>شحن مجاني فوق ٧٥٠ ج</span><span>استبدال خلال ١٤ يوم</span><span>دفع عند الاستلام</span><span>خامات مختارة</span>" +
+      "<span>شحن مجاني فوق ٧٥٠ ج</span><span>استبدال خلال ١٤ يوم</span><span>دفع عند الاستلام</span><span>أقمشة مختارة</span><span>قصّات مريحة</span>" +
+      "<span>شحن مجاني فوق ٧٥٠ ج</span><span>استبدال خلال ١٤ يوم</span><span>دفع عند الاستلام</span><span>أقمشة مختارة</span><span>قصّات مريحة</span>" +
     "</div></div>" +
 
     '<section class="section"><div class="wrap">' +
-      '<div class="section-head"><div><h2>اتفرج على الأقسام</h2><p>كل حاجة مرتبة عشان توصل بسرعة</p></div>' +
-      '<a class="more" href="#/shop">كل المنتجات ' + ICONS.arrow + "</a></div>" +
+      '<div class="section-head"><div><h2>مختارات المحرر</h2><p>القطع اللي بدأنا بيها الموسم</p></div>' +
+      '<a class="more" href="#/shop">كل القطع ' + ICONS.arrow + "</a></div>" +
+      '<div class="rail">' + featured.map(pcard).join("") + "</div>" +
+    "</div></section>" +
+
+    '<section class="section" style="padding-top:0"><div class="wrap">' +
+      '<div class="section-head"><div><h2>الأقسام</h2><p>سبعة أقسام · اختاري اللي يناسبك</p></div></div>' +
       '<div class="cats">' + RIMZO_CATS.map(c =>
         '<a class="cat-card" href="#/shop/' + c.id + '">' +
           '<img src="' + c.img + '" alt="' + esc(c.name) + '" loading="lazy">' +
@@ -101,50 +106,48 @@ function viewHome() {
       "</div>" +
     "</div></section>" +
 
-    '<section class="section" style="padding-top:0"><div class="wrap">' +
-      '<div class="section-head"><div><h2>وصل حديثًا</h2><p>أحدث القطع اللي نزلت المتجر</p></div>' +
-      '<a class="more" href="#/shop">شوف الكل ' + ICONS.arrow + "</a></div>" +
-      grid(featured) +
-    "</div></section>" +
+    '<div class="quote"><p>الأناقة مش كمية.<br><em>قطعة واحدة مضبوطة</em> تكفي.</p><small>RIMZO · EDIT</small></div>' +
+
+    '<section class="section"><div class="wrap"><div class="story">' +
+      '<img src="assets/img/set-abaya.jpg" alt="داخل متجر رمزو">' +
+      "<div>" +
+        "<h2>بنفصّل <em>على مهل</em></h2>" +
+        "<p>كل قطعة بتختار قبل ما تدخل المتجر: القماش بيتكرمش بسرعة؟ الطول مناسب للحركة؟ اللون بيفتح بعد الغسيل؟ لو أيوة، مش بتنزل.</p>" +
+        "<p>الأسعار بتبدأ من ٤٩٩ ج، والشحن لكل المحافظات، والدفع عند الاستلام عشان تشوفي القطعة الأول.</p>" +
+        '<a class="btn btn-line" href="#/shop">اتفرجي على المجموعة</a>' +
+      "</div>" +
+    "</div></div></section>" +
 
     '<section class="wrap"><div class="promo">' +
-      '<div class="promo-media"><img src="assets/img/jacket-flat.jpg" alt="عرض رمزو"></div>' +
+      '<div class="promo-media"><img src="assets/img/dress-evening-floral.jpg" alt="عرض رمزو"></div>' +
       '<div class="promo-body">' +
-        "<h2>٢٥٪ على أول أوردر</h2>" +
-        "<p>اختار اللي يعجبك وحط الكود في السلة. الكود شغال على الأوردرات فوق ١٠٠٠ جنيه.</p>" +
-        '<div class="coupon">RIMZO25 <button data-act="copy" data-copy="RIMZO25">انسخ الكود</button></div>' +
-        '<a class="btn btn-accent" href="#/shop" style="align-self:flex-start">ابدأ التسوق</a>' +
+        "<h2>٢٥٪ على أول طلب</h2>" +
+        "<p>اختاري اللي يعجبك، وحطي الكود في السلة. شغال على الطلبات فوق ١٠٠٠ جنيه.</p>" +
+        '<div class="coupon">RIMZO25 <button data-act="copy" data-copy="RIMZO25">انسخي</button></div>' +
+        '<a class="btn btn-accent" href="#/shop" style="align-self:flex-start;margin-top:6px">ابدأي</a>' +
       "</div>" +
     "</div></section>" +
 
     '<section class="section"><div class="wrap">' +
-      '<div class="section-head"><div><h2>الأكثر مبيعًا</h2><p>القطع اللي الناس بترجع تطلبها</p></div></div>' +
+      '<div class="section-head"><div><h2>الأكثر طلبًا</h2><p>القطع اللي بترجع تتطلب</p></div>' +
+      '<a class="more" href="#/shop">شوفي الكل ' + ICONS.arrow + "</a></div>" +
       grid(best) +
     "</div></section>" +
 
     '<section class="section" style="padding-top:0"><div class="wrap">' +
-      '<div class="feats">' +
-        '<div class="feat">' + ICONS.truck + "<b>توصيل ٢–٥ أيام</b><p>شحن لكل المحافظات، ومجاني فوق ٧٥٠ ج.</p></div>" +
-        '<div class="feat">' + ICONS.refresh + "<b>استبدال ١٤ يوم</b><p>المقاس مش مظبوط؟ استبدله من غير أسئلة.</p></div>" +
-        '<div class="feat">' + ICONS.shield + "<b>دفع عند الاستلام</b><p>عاين القطعة قبل ما تدفع أي جنيه.</p></div>" +
-        '<div class="feat">' + ICONS.chat + "<b>دعم على واتساب</b><p>لو محتاج مساعدة في المقاس، ابعتلنا.</p></div>" +
+      '<div class="section-head"><div><h2>قبل ما تطلبي</h2><p>أربع حاجات تطمنك</p></div></div>' +
+      '<div class="feat-list">' +
+        '<div class="feat-row"><span class="n">٠١</span><div><b>توصيل ٢–٥ أيام</b><p>شحن لكل المحافظات، ومجاني فوق ٧٥٠ ج.</p></div></div>' +
+        '<div class="feat-row"><span class="n">٠٢</span><div><b>استبدال ١٤ يوم</b><p>المقاس مش مظبوط؟ بنستبدله من غير أسئلة.</p></div></div>' +
+        '<div class="feat-row"><span class="n">٠٣</span><div><b>دفع عند الاستلام</b><p>عايني القطعة والقماش قبل ما تدفعي.</p></div></div>' +
+        '<div class="feat-row"><span class="n">٠٤</span><div><b>مساعدة في المقاس</b><p>على واتساب، نساعدك تختاري المقاس الصح.</p></div></div>' +
       "</div>" +
     "</div></section>" +
 
-    '<section class="section" style="padding-top:0"><div class="wrap"><div class="story">' +
-      '<img src="assets/img/store.jpg" alt="داخل متجر رمزو">' +
-      "<div>" +
-        "<h2>رمزو حريمي مش بس متجر</h2>" +
-        "<p>بدأنا بفكرة بسيطة: هدوم تنفع تلبسها كل يوم، بسعر مايبقاش مبالغ فيه، ومقاسات بجد بتظبط.</p>" +
-        "<p>كل قطعة بنختارها بنجربها الأول: القماش بيتغير بعد الغسيل؟ المقاس بيطلع أصغر؟ بنختبرها قبل ما تنزل المتجر.</p>" +
-        '<a class="btn btn-line" href="#/shop">اتفرج على الشغل</a>' +
-      "</div>" +
-    "</div></div></section>" +
-
     '<section class="wrap"><div class="news">' +
-      "<h2>خد أول ما ينزل</h2>" +
-      "<p>سيب إيميلك، ونبعتلك الكولكشنات الجديدة وأكواد الخصم قبل الناس.</p>" +
-      '<form data-form="news"><input type="email" placeholder="إيميلك هنا" required><button class="btn btn-accent" type="submit">اشترك</button></form>' +
+      "<h2>الوصول الأول للمجموعة</h2>" +
+      "<p>سيبي إيميلك، ونبعتلك المجموعة الجديدة قبل نزولها.</p>" +
+      '<form data-form="news"><input type="email" placeholder="إيميلك" required><button class="btn" type="submit">اشتركي</button></form>' +
     "</div></section>"
   );
 }
