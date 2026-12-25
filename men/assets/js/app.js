@@ -354,7 +354,7 @@ function viewProduct(id) {
         "</div>" +
       "</div>" +
 
-      '<div class="buybar"><div class="bb-p"><b>' + money(p.price) + (p.oldPrice ? '<s>' + money(p.oldPrice) + '</s>' : '') + '</b><span>' + esc(p.name) + '</span></div>' +
+      '<div class="buybar"><div class="bb-p"><div class="bb-price"><b>' + money(p.price) + '</b>' + (p.oldPrice ? '<s>' + money(p.oldPrice) + '</s>' : '') + '</div><span>' + esc(p.name) + '</span></div>' +
         '<button class="btn btn-accent" data-act="add-cart" data-id="' + p.id + '"' + (p.stock === 0 ? " disabled" : "") + ">أضف للسلة</button>" +
       "</div>" +
 
