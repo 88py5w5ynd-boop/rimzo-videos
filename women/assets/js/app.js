@@ -80,7 +80,7 @@ function viewHome() {
         "</div>" +
       "</div>" +
       '<div class="hero-media">' +
-        '<img src="assets/img/set-abaya.jpg" alt="مجموعة رمزو الحريمي">' +
+        '<img src="assets/img/hero.jpg" alt="مجموعة رمزو الحريمي">' +
         '<div class="hero-tag"><span class="pill">٢٥٪</span><div><b>خصم أول طلب</b><span>كود RIMZO25</span></div></div>' +
       "</div>" +
     "</div></div></section>" +
