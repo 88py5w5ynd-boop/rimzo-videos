@@ -716,8 +716,8 @@ document.addEventListener("click", function (e) {
     else toast("الكود: " + txt);
     return;
   }
-  if (act === "drawer-open") { document.getElementById("drawer").classList.add("open"); document.documentElement.classList.add("no-scroll"); return; }
-  if (act === "drawer-close") { document.getElementById("drawer").classList.remove("open"); document.documentElement.classList.remove("no-scroll"); return; }
+  if (act === "drawer-open") { document.getElementById("drawer").classList.add("open"); return; }
+  if (act === "drawer-close") { document.getElementById("drawer").classList.remove("open"); return; }
   if (act === "search-open") { document.getElementById("search").classList.add("open"); const i = document.getElementById("searchInput"); if (i) { i.value = App.q; i.focus(); } return; }
   if (act === "search-close") { document.getElementById("search").classList.remove("open"); return; }
   if (act === "search-tag") { App.q = v; document.getElementById("search").classList.remove("open"); location.hash = "#/shop?q=" + encodeURIComponent(v); render(); return; }
@@ -819,7 +819,7 @@ document.addEventListener("submit", function (e) {
 
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
-    const d = document.getElementById("drawer"); if (d) { d.classList.remove("open"); document.documentElement.classList.remove("no-scroll"); }
+    const d = document.getElementById("drawer"); if (d) d.classList.remove("open");
     const s = document.getElementById("search"); if (s) s.classList.remove("open");
     const f = document.getElementById("filters"); if (f) f.classList.remove("open");
   }

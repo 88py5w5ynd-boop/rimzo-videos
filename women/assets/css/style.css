@@ -117,26 +117,25 @@ input, select, textarea { outline: none; }
 /* ---------- درج الموبايل ---------- */
 .drawer { position: fixed; inset: 0; z-index: 100; display: none; }
 .drawer.open { display: block; }
-.drawer-bg { position: absolute; inset: 0; background: rgba(36, 29, 26, .34); backdrop-filter: blur(2px); }
+.drawer-bg { position: absolute; inset: 0; background: rgba(36, 29, 26, .34); backdrop-filter: blur(2px); touch-action: none; }
 .drawer-panel {
-  position: absolute; inset-block: 0; inset-inline-start: 0; height: 100dvh; max-height: 100dvh; overflow: hidden; width: 84%; max-width: 340px; background: var(--paper);
-  padding: 26px 22px; display: flex; flex-direction: column; gap: 0; box-shadow: var(--shadow-lg);
+  position: absolute; inset-block: 0; inset-inline-start: 0; width: 84%; max-width: 340px; background: var(--paper);
+  padding: 0; box-shadow: var(--shadow-lg);
+  overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain; touch-action: pan-y;
   animation: slideIn .35s cubic-bezier(.2,.8,.2,1);
 }
-@keyframes slideIn { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes slideIn { from { inset-inline-start: -100%; } to { inset-inline-start: 0; } }
 [dir="rtl"] .drawer-panel { animation-name: slideInRtl; }
-@keyframes slideInRtl { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes slideInRtl { from { inset-inline-start: -100%; } to { inset-inline-start: 0; } }
 .drawer-panel a { padding: 17px 2px; border-bottom: 1px solid var(--line); font-weight: 400; font-size: 19px; font-family: var(--display); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .drawer-panel a:hover { color: var(--accent); }
 .drawer-panel a small { color: var(--muted); font-weight: 400; font-size: 10.5px; font-family: var(--font); letter-spacing: 1px; }
-.drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-.drawer-head { flex: 0 0 auto; }
-.drawer-list {
-  flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain; scrollbar-width: thin;
-  margin: 0 -22px; padding: 0 22px calc(30px + env(safe-area-inset-bottom));
+.drawer-head {
+  position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between;
+  margin: 0; padding: 26px 22px 18px; background: var(--paper);
 }
-html.no-scroll, body.no-scroll { overflow: hidden; }
+.drawer-list { display: block; margin: 0; padding: 0 22px calc(38px + env(safe-area-inset-bottom)); }
 
 /* ---------- البحث ---------- */
 .search-bar { position: fixed; inset: 0; z-index: 110; background: rgba(250, 247, 243, .985); display: none; padding-top: 14vh; }
