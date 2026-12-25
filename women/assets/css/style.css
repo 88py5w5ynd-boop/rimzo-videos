@@ -98,7 +98,7 @@ input, select, textarea { outline: none; }
 .hdr { position: sticky; top: 0; z-index: 60; background: rgba(250, 247, 243, .95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .hdr-main { display: flex; align-items: center; gap: 14px; height: var(--hdr-h); }
 .logo { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; font-family: var(--display); font-weight: 400; font-size: 27px; letter-spacing: 0; line-height: 1; }
-.logo span:last-child { font-family: var(--font); font-size: 8.5px; letter-spacing: 4.5px; color: var(--muted); font-weight: 400; margin-top: 3px; }
+.logo span:nth-child(2) { font-family: var(--font); font-size: 8.5px; letter-spacing: 4.5px; color: var(--muted); font-weight: 400; margin-top: 3px; }
 .nav { display: none; gap: 26px; margin-inline-start: auto; margin-inline-end: 26px; font-weight: 400; font-size: 12.5px; letter-spacing: 1.4px; }
 .nav a { position: relative; padding: 6px 0; color: var(--ink-soft); transition: color .25s; }
 .nav a::after { content: ""; position: absolute; inset-inline-start: 50%; bottom: 0; height: 1px; width: 0; background: var(--ink); transition: width .3s, inset-inline-start .3s; }
@@ -646,3 +646,33 @@ body { font-size: 16.5px; line-height: 1.75; }
 /* سعر قديم أنضف */
 .p-price, .p-price-lg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .p-price s, .p-price-lg s { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .45; font-size: .58em; font-weight: 500; }
+
+/* ===== صقل نهائي: صفر لاتيني · كروت متساوية · تباين · تارجتس ===== */
+:root { --muted: #75655d; }
+.hero { padding: 18px 0 8px; }
+.hero h1 { margin: 8px 0 14px; }
+.hero p { line-height: 1.85; }
+.hero-cta { margin-top: 20px; }
+.icon-btn { width: 44px; height: 44px; }
+.btn { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; }
+.p-quick { display: none !important; }
+.grid-products { align-items: stretch; }
+.p-card { display: flex; flex-direction: column; height: 100%; }
+.p-body { display: flex; flex-direction: column; flex: 1 1 auto; }
+.p-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.9em; }
+.p-price { margin-top: auto; align-items: baseline; gap: 10px; }
+.p-price s { text-decoration: line-through; }
+.p-add { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 12px;
+  border: 1px solid var(--line-2); background: transparent; color: var(--ink); font-family: var(--font);
+  font-weight: 400; font-size: 12.5px; letter-spacing: 1px; cursor: pointer; transition: .25s; }
+.p-add:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.p-add.off { color: var(--muted); border-style: dashed; cursor: default; }
+.p-fav { width: 44px; height: 44px; }
+.swatch { width: 26px; height: 26px; }
+.chip, .search-tags button { min-height: 44px; }
+
+/* كارت: السعر تحت الاسم مباشرة والزرار في الآخر */
+.p-price { margin-top: 4px; }
+.p-add { margin-top: auto; }
+.p-colors { margin-top: 6px; margin-bottom: 10px; }
+.p-fav { border-radius: 50%; background: rgba(250,247,243,.86); }

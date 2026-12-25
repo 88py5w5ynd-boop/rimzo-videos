@@ -24,10 +24,9 @@ function pcard(p) {
       '<div class="p-media">' +
         badge +
         '<button class="p-fav ' + (fav ? "on" : "") + '" data-act="fav" data-id="' + p.id + '" aria-label="أضف للمفضلة">' + ICONS.heart + "</button>" +
-        '<a href="#/product/' + p.id + '"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy"></a>' +
+        '<a href="#/product/' + p.id + '"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async"></a>' +
         (p.video ? '<span class="p-video">▶ فيديو</span>' : "") +
         (p.stock === 0 ? '<div class="p-out">خلص من المخزن</div>' : "") +
-        (p.stock > 0 ? '<button class="p-quick" data-act="quick" data-id="' + p.id + '">أضف للسلة</button>' : "") +
       "</div>" +
       '<div class="p-body">' +
         '<span class="p-type">' + esc(p.type) + "</span>" +
@@ -37,6 +36,7 @@ function pcard(p) {
           "" +
         "</div>" +
         '<div class="p-colors">' + (p.colors || []).map(c => '<span class="swatch" style="background:' + c.c + '" title="' + esc(c.n) + '"></span>').join("") + "</div>" +
+        (p.stock > 0 ? '<button class="p-add" data-act="quick" data-id="' + p.id + '">أضف للسلة</button>' : '<span class="p-add off">خلص من المخزن</span>') +
       "</div>" +
     "</article>"
   );
@@ -82,12 +82,12 @@ function viewHome() {
       "</div>" +
       '<div class="hero-media">' +
         '<img src="assets/img/hero.jpg" alt="مجموعة رمزو الحريمي">' +
-        '<div class="hero-tag"><span class="pill">25٪</span><div><b>خصم أول طلب</b><span>كود RIMZO25</span></div></div>' +
+        '<div class="hero-tag"><span class="pill">25٪</span><div><b>خصم أول طلب</b><span>على أول طلب</span></div></div>' +
       "</div>" +
     "</div></div></section>" +
 
     '<div class="wrap"><div class="deal"><div class="deal-in">' +
-      '<span class="deal-txt">عرض اليوم · خصم <b>25٪</b> بكود RIMZO25 · ينتهي خلال</span>' +
+      '<span class="deal-txt">عرض اليوم · خصم <b>25٪</b> · ينتهي خلال</span>' +
       '<div class="cd"><i data-cd>00:00:00</i></div>' +
     "</div></div></div>" +
 
@@ -135,7 +135,7 @@ function viewHome() {
       '<div class="promo-body">' +
         "<h2>25٪ على أول طلب</h2>" +
         "<p>اختاري اللي يعجبك، وحطي الكود في السلة. شغال على الطلبات فوق 1000 ج.م.</p>" +
-        '<div class="coupon">RIMZO25 <button data-act="copy" data-copy="RIMZO25">انسخي</button></div>' +
+        '<div class="coupon"><span>كود خصم 25٪</span> <button data-act="copy" data-copy="RIMZO25">انسخي الكود</button></div>' +
         '<a class="btn btn-accent" href="#/shop" style="align-self:flex-start;margin-top:6px">ابدأي</a>' +
       "</div>" +
     "</div></section>" +
@@ -407,7 +407,7 @@ function viewCart() {
         '<div class="sum-row"><span>الشحن التقديري</span><b>' + (ship ? money(ship) : '<span class="free">مجاني</span>') + "</b></div>" +
         '<div class="sum-row total"><span>الإجمالي</span><b>' + money(Math.max(0, sub - disc + ship)) + "</b></div>" +
         '<form class="coupon-box" data-form="coupon"><input placeholder="كود الخصم" value="' + esc(RZ.load().coupon || "") + '"><button class="btn btn-line btn-sm" type="submit">تطبيق</button></form>' +
-        (rule ? '<p class="note" style="color:var(--ok)">' + esc(rule.note) + "</p>" : '<p class="note">لو معاك كود خصم اكتبه فوق. جرّب RIMZO25</p>') +
+        (rule ? '<p class="note" style="color:var(--ok)">' + esc(rule.note) + "</p>" : '<p class="note">لو معاك كود خصم اكتبه فوق.</p>') +
         '<a class="btn btn-accent btn-block" href="#/checkout" style="margin-top:14px">كمّل الأوردر</a>' +
         '<p class="note">الشحن بيتحدد بعد ما تختار المحافظة. مجاني فوق ' + money(s.freeShip) + ".</p>" +
       "</div>" +
@@ -988,15 +988,7 @@ function reviewsBlock(p) {
 
 function buyBar() {
   var bb = document.querySelector(".buybar");
-  var anchor = document.querySelector(".p-price-lg") || document.querySelector(".p-actions");
-  if (!bb || !anchor) return;
-  if (!("IntersectionObserver" in window)) { bb.classList.add("show"); return; }
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      bb.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0);
-    });
-  }, { threshold: 0 });
-  io.observe(anchor);
+  if (bb) bb.classList.add("show");
 }
 
 
