@@ -948,7 +948,7 @@ document.addEventListener("keydown", function (e) {
   window.addEventListener("scroll", onScroll, { passive: true });
 
   window.RZFX = {
-    afterRender: function () { reveal(); tickCd(); startSlider(); onScroll(); },
+    afterRender: function () { reveal(); tickCd(); startSlider(); onScroll(); buyBar(); },
     reveal: reveal
   };
 })();
@@ -984,6 +984,20 @@ function reviewsBlock(p) {
     '<div class="rv-bars">' + rows + "</div></div>" +
     '<div class="rv-list">' + list + "</div></div>";
 }
+
+function buyBar() {
+  var bb = document.querySelector(".buybar");
+  var anchor = document.querySelector(".p-price-lg") || document.querySelector(".p-actions");
+  if (!bb || !anchor) return;
+  if (!("IntersectionObserver" in window)) { bb.classList.add("show"); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      bb.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0);
+    });
+  }, { threshold: 0 });
+  io.observe(anchor);
+}
+
 
 /* ---------- تشغيل ---------- */
 window.addEventListener("hashchange", render);
