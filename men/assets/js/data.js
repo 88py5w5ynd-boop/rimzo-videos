@@ -275,7 +275,7 @@ const RIMZO_GOVS = [
 
 /* ---------- أكواد الخصم ---------- */
 const RIMZO_COUPONS = {
-  RIMZO25: { type: "percent", value: 25, min: 1000, note: "خصم ٢٥٪ على الأوردر فوق ١٠٠٠ ج" },
+  RIMZO25: { type: "percent", value: 25, min: 1000, note: "خصم ٢٥٪ على الأوردر فوق ١٠٠٠ ج.م" },
   WELCOME10: { type: "percent", value: 10, min: 0, note: "خصم ١٠٪ لأول أوردر" },
   FREESHIP: { type: "shipping", value: 0, min: 0, note: "شحن مجاني" }
 };

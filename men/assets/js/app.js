@@ -33,7 +33,7 @@ function pcard(p) {
         '<a class="p-name" href="#/product/' + p.id + '">' + esc(p.name) + "</a>" +
         '<div class="p-price">' + money(p.price) +
           (p.oldPrice ? "<s>" + money(p.oldPrice) + "</s>" : "") +
-          (off ? '<span class="off">وفر ' + off + "٪</span>" : "") +
+          "" +
         "</div>" +
         '<div class="p-colors">' + (p.colors || []).map(c => '<span class="swatch" style="background:' + c.c + '" title="' + esc(c.n) + '"></span>').join("") + "</div>" +
       "</div>" +
@@ -61,43 +61,44 @@ function viewHome() {
   const featured = all.filter(p => p.featured).slice(0, 8);
   const best = all.slice().sort((a, b) => (b.rating * b.reviews) - (a.rating * a.reviews)).slice(0, 4);
   const catCount = id => all.filter(p => p.cat === id).length;
+  const catsByCount = RIMZO_CATS.slice().sort((a, b) => catCount(b.id) - catCount(a.id));
 
   return (
     '<section class="hero"><span class="hero-num">01</span><div class="wrap"><div class="hero-grid">' +
       '<div>' +
-        '<span class="hero-eyebrow">ستريت دروب · شتاء ٢٦</span>' +
+        '<span class="hero-eyebrow">ستريت · شتاء ٢٦</span>' +
         '<h1>البس<br>بجرأة<em>.</em></h1>' +
         '<p>قطع قليلة، كل واحدة ليها شخصية. مفيش كلام كتير: شوف القطعة، اعرف سعرها، واطلبها في دقيقة.</p>' +
         '<div class="hero-cta">' +
-          '<a class="btn btn-accent" href="#/shop">اشتري الدروب ' + ICONS.arrow + "</a>" +
+          '<a class="btn btn-accent" href="#/shop">اشتري الكولكشن ' + ICONS.arrow + "</a>" +
           '<a class="btn btn-line" href="#/shop/outer">جاكيتات</a>' +
         "</div>" +
         '<div class="hero-stats">' +
-          "<div><b>" + all.length + "</b><span>قطعة في الدروب</span></div>" +
+          "<div><b>" + arNum(all.length) + "</b><span>قطعة في الكولكشن</span></div>" +
           "<div><b>٤٫٧</b><span>تقييم العملاء</span></div>" +
           "<div><b>٤٨ س</b><span>توصيل أسرع</span></div>" +
         "</div>" +
       "</div>" +
       '<div class="hero-media">' +
-        '<img src="assets/img/hero.jpg" alt="دروب رمزو الجديد">' +
+        '<img src="assets/img/hero.jpg" alt="كولكشن رمزو الجديد">' +
         '<div class="hero-tag"><span class="pill">٢٥٪</span><div><b>أول أوردر</b><span>كود RIMZO25</span></div></div>' +
       "</div>" +
     "</div></div></section>" +
 
     '<div class="marquee"><div class="marquee-track">' +
-      "<span>شحن مجاني فوق ٧٥٠ ج</span><span>دفع عند الاستلام</span><span>استبدال ١٤ يوم</span><span>قطعة واحدة تكفي</span>" +
-      "<span>شحن مجاني فوق ٧٥٠ ج</span><span>دفع عند الاستلام</span><span>استبدال ١٤ يوم</span><span>قطعة واحدة تكفي</span>" +
+      "<span>شحن مجاني فوق ٧٥٠ ج.م</span><span>دفع عند الاستلام</span><span>استبدال ١٤ يوم</span><span>قطعة واحدة تكفي</span>" +
+      "<span>شحن مجاني فوق ٧٥٠ ج.م</span><span>دفع عند الاستلام</span><span>استبدال ١٤ يوم</span><span>قطعة واحدة تكفي</span>" +
     "</div></div>" +
 
     '<section class="section"><div class="wrap">' +
-      '<div class="section-head"><div><h2>الدروب الجديد</h2><p>اسحب وشوف · أحدث القطع</p></div>' +
+      '<div class="section-head"><div><h2>الكولكشن الجديد</h2><p>اسحب وشوف · أحدث القطع</p></div>' +
       '<a class="more" href="#/shop">كل القطع ' + ICONS.arrow + "</a></div>" +
       '<div class="rail">' + featured.map(pcard).join("") + "</div>" +
     "</div></section>" +
 
     '<section class="section" style="padding-top:0"><div class="wrap">' +
-      '<div class="section-head"><div><h2>اختار قسمك</h2><p>خمس أقسام · من فوق لتحت</p></div></div>' +
-      '<div class="strips">' + RIMZO_CATS.map((c, i) =>
+      '<div class="section-head"><div><h2>اختار قسمك</h2><p>خمسة أقسام · اختار الأقرب ليك</p></div></div>' +
+      '<div class="strips">' + catsByCount.map((c, i) =>
         '<a class="strip" href="#/shop/' + c.id + '">' +
           '<span class="n">0' + (i + 1) + "</span>" +
           "<div><b>" + esc(c.name) + "</b><small>" + pcount(catCount(c.id)) + " · " + esc(c.types.slice(0, 3).join(" · ")) + "</small></div>" +
@@ -106,13 +107,13 @@ function viewHome() {
       "</div>" +
     "</div></section>" +
 
-    '<div class="quote"><p>مش محتاج <em>خزانة كبيرة</em>.<br>محتاج قطعة صح.</p><small>RIMZO / STREET 01</small></div>' +
+    '<div class="quote"><p>مش محتاج <em>خزانة كبيرة</em>.<br>محتاج قطعة صح.</p><small>رمزو · ستريت ٠١</small></div>' +
 
     '<section class="wrap" style="padding-top:36px"><div class="promo">' +
       '<div class="promo-media"><img src="assets/img/jacket-leather.jpg" alt="عرض رمزو"></div>' +
       '<div class="promo-body">' +
         "<h2>٢٥٪<br>على أول أوردر</h2>" +
-        "<p>اختار اللي يعجبك، وحط الكود في السلة. شغال على الأوردرات فوق ١٠٠٠ جنيه.</p>" +
+        "<p>اختار اللي يعجبك، وحط الكود في السلة. شغال على الأوردرات فوق ١٠٠٠ ج.م.</p>" +
         '<div class="coupon">RIMZO25 <button data-act="copy" data-copy="RIMZO25">انسخ</button></div>' +
         '<a class="btn btn-accent" href="#/shop" style="align-self:flex-start">ابدأ ' + ICONS.arrow + "</a>" +
       "</div>" +
@@ -126,7 +127,7 @@ function viewHome() {
 
     '<section class="section" style="padding-top:0"><div class="wrap">' +
       '<div class="feats">' +
-        '<div class="feat">' + ICONS.truck + "<b>توصيل ٢–٥ أيام</b><p>لكل المحافظات، ومجاني فوق ٧٥٠ ج.</p></div>" +
+        '<div class="feat">' + ICONS.truck + "<b>توصيل ٢–٥ أيام</b><p>لكل المحافظات، ومجاني فوق ٧٥٠ ج.م.</p></div>" +
         '<div class="feat">' + ICONS.refresh + "<b>استبدال ١٤ يوم</b><p>المقاس مش مظبوط؟ بدّله.</p></div>" +
         '<div class="feat">' + ICONS.shield + "<b>دفع عند الاستلام</b><p>شوف القطعة قبل ما تدفع.</p></div>" +
         '<div class="feat">' + ICONS.chat + "<b>على واتساب</b><p>سؤال في المقاس؟ ابعتلنا.</p></div>" +
@@ -144,8 +145,8 @@ function viewHome() {
     "</div></div></section>" +
 
     '<section class="wrap"><div class="news">' +
-      "<h2>اعرف الدروب الجديد الأول</h2>" +
-      "<p>سيب إيميلك، ونبعتلك أول ما ينزل دروب جديد.</p>" +
+      "<h2>اعرف الكولكشن الجديد الأول</h2>" +
+      "<p>سيب إيميلك، ونبعتلك أول ما ينزل كولكشن جديد.</p>" +
       '<form data-form="news"><input type="email" placeholder="إيميلك" required><button class="btn btn-accent" type="submit">اشترك</button></form>' +
     "</div></section>"
   );
@@ -335,7 +336,7 @@ function viewProduct(id) {
               "<tr><td>XXL</td><td>120</td><td>76</td></tr></table>" +
               '<p class="note">القياسات تقريبية ±٢ سم. المقاسات بالسنتيمتر.</p></div></div>' +
             '<div class="acc-item"><button class="acc-btn" data-act="acc">العناية بالقطعة ' + ICONS.plus + '</button><div class="acc-body">' + esc(p.care || "") + "</div></div>" +
-            '<div class="acc-item"><button class="acc-btn" data-act="acc">الشحن والاسترجاع ' + ICONS.plus + "</button><div class=\"acc-body\">الشحن ٤٥–٨٥ ج حسب المحافظة، ومجاني فوق ٧٥٠ ج. التوصيل ٢–٥ أيام عمل. الاستبدال أو الاسترجاع خلال ١٤ يوم بشرط القطعة تكون بحالتها.</div></div>" +
+            '<div class="acc-item"><button class="acc-btn" data-act="acc">الشحن والاسترجاع ' + ICONS.plus + "</button><div class=\"acc-body\">الشحن ٤٥–٨٥ ج.م حسب المحافظة، ومجاني فوق ٧٥٠ ج.م. التوصيل ٢–٥ أيام عمل. الاستبدال أو الاسترجاع خلال ١٤ يوم بشرط القطعة تكون بحالتها.</div></div>" +
           "</div>" +
         "</div>" +
       "</div>" +
@@ -535,6 +536,56 @@ function viewWishlist() {
     "</div>";
 }
 
+
+/* ============================================================
+   صفحات المحتوى (عن المتجر / الشحن / الاستبدال / الخصوصية)
+   ============================================================ */
+const PAGE_COPY = {
+  about: {
+    title: "عن المتجر",
+    lead: "متجر صغير، بيختار بالقطعة مش بالكمية.",
+    blocks: [
+      ["بنشتغل إزاي", "كل قطعة بنلبسها ونغسلها قبل ما تنزل. القماش بيتغير؟ المقاس بيطلع أصغر؟ لو أيوة، مش بتنزل. عشان كده عدد القطع صغير مقصود."],
+      ["الستايل", "ستريت: قصّات واسعة، ألوان غامقة، ولمسة نيون واحدة في كل لوك. من غير زحمة."],
+      ["بنشحن لمين", "لكل محافظات مصر، الدفع عند الاستلام، والاستبدال خلال ١٤ يوم."]
+    ]
+  },
+  shipping: {
+    title: "الشحن والتوصيل",
+    lead: "بنشحن لكل محافظات مصر، والدفع عند الاستلام.",
+    blocks: [
+      ["مدة التوصيل", "من ٢ لـ ٥ أيام عمل من تأكيد الأوردر. المحافظات البعيدة ممكن توصل ٦ أيام."],
+      ["تكلفة الشحن", "من ٤٥ ج.م لـ ٨٥ ج.م حسب المحافظة، ومجاني للأوردرات فوق ٧٥٠ ج.م."],
+      ["تتبع الأوردر", "بعد التأكيد بيوصلك رقم الأوردر، وتقدر تتابعه من صفحة «تتبع أوردر» في أي وقت."]
+    ]
+  },
+  returns: {
+    title: "الاستبدال والاسترجاع",
+    lead: "١٤ يوم من الاستلام، بشرط القطعة تكون بحالتها.",
+    blocks: [
+      ["الاستبدال", "المقاس مش مظبوط؟ كلّمنا على واتساب وبنظبط الاستبدال في أقرب وقت."],
+      ["الاسترجاع", "بعد ما نستلم القطعة ونتأكد إنها بحالتها وبكامل تغليفها، بيتم رد المبلغ."],
+      ["قبل ما تبعت", "ابعت رقم الأوردر معاك، عشان نلاقيه بسرعة."]
+    ]
+  },
+  privacy: {
+    title: "الخصوصية",
+    lead: "بياناتك تفضل معاك.",
+    blocks: [
+      ["مفيش دفع أونلاين", "الموقع مش بيطلب بطاقة ولا بيحفظها. الدفع عند الاستلام أو تحويل بعد التأكيد."],
+      ["بيانات الأوردر", "الاسم والموبايل والعنوان بيتحفظوا على جهازك، وبيتبعتوا مع الأوردر على واتساب عشان التوصيل بس."],
+      ["السلة والمفضلة", "بيتحفظوا في المتصفح على جهازك. لو مسحت بيانات المتصفح بيروحوا معاها."]
+    ]
+  }
+};
+
+function viewPages(slug) {
+  const p = PAGE_COPY[slug] || PAGE_COPY.about;
+  return '<div class="wrap"><div class="page-head"><div class="crumbs"><a href="#/">الرئيسية</a><span>/</span><span>' + esc(p.title) + "</span></div><h1>" + esc(p.title) + '</h1><p class="sub">' + esc(p.lead) + "</p></div>" +
+    '<div class="prose">' + p.blocks.map(b => "<h2>" + esc(b[0]) + "</h2><p>" + esc(b[1]) + "</p>").join("") +
+    '<p><a class="btn btn-line" href="#/shop">اتفرج على الكولكشن</a></p></div></div>';
+}
+
 /* ============================================================
    الراوتر
    ============================================================ */
@@ -568,6 +619,7 @@ function render() {
   else if (p0 === "order") { html = viewOrder(parts[1]); App.view = "order"; title = "أوردر " + (parts[1] || ""); }
   else if (p0 === "track") { html = viewTrack(parts[1]); App.view = "track"; title = "تتبع أوردر | رمزو"; }
   else if (p0 === "wishlist") { html = viewWishlist(); App.view = "wish"; title = "المفضلة | رمزو"; }
+  else if (p0 === "pages") { html = viewPages(parts[1]); App.view = "pages"; title = (PAGE_COPY[parts[1]] || PAGE_COPY.about).title + " | رمزو"; }
   else { html = viewHome(); App.view = "home"; }
 
   app.innerHTML = html;

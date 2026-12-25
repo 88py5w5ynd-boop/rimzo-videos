@@ -33,7 +33,7 @@ function pcard(p) {
         '<a class="p-name" href="#/product/' + p.id + '">' + esc(p.name) + "</a>" +
         '<div class="p-price">' + money(p.price) +
           (p.oldPrice ? "<s>" + money(p.oldPrice) + "</s>" : "") +
-          (off ? '<span class="off">وفر ' + off + "٪</span>" : "") +
+          "" +
         "</div>" +
         '<div class="p-colors">' + (p.colors || []).map(c => '<span class="swatch" style="background:' + c.c + '" title="' + esc(c.n) + '"></span>').join("") + "</div>" +
       "</div>" +
@@ -61,6 +61,7 @@ function viewHome() {
   const featured = all.filter(p => p.featured).slice(0, 8);
   const best = all.slice().sort((a, b) => (b.rating * b.reviews) - (a.rating * a.reviews)).slice(0, 4);
   const catCount = id => all.filter(p => p.cat === id).length;
+  const catsByCount = RIMZO_CATS.slice().sort((a, b) => catCount(b.id) - catCount(a.id));
 
   return (
     '<section class="hero"><div class="wrap"><div class="hero-grid">' +
@@ -73,20 +74,20 @@ function viewHome() {
           '<a class="btn btn-ghost" href="#/shop/abayas">العبايات ' + ICONS.arrow + "</a>" +
         "</div>" +
         '<div class="cover-meta">' +
-          "<div><b>" + all.length + "</b><span>قطعة في المجموعة</span></div>" +
+          "<div><b>" + arNum(all.length) + "</b><span>قطعة في المجموعة</span></div>" +
           "<div><b>٤٫٧</b><span>تقييم العميلات</span></div>" +
           "<div><b>٤٨ س</b><span>توصيل أسرع</span></div>" +
         "</div>" +
       "</div>" +
       '<div class="hero-media">' +
-        '<img src="assets/img/dress-white.jpg" alt="مجموعة رمزو الحريمي">' +
+        '<img src="assets/img/set-abaya.jpg" alt="مجموعة رمزو الحريمي">' +
         '<div class="hero-tag"><span class="pill">٢٥٪</span><div><b>خصم أول طلب</b><span>كود RIMZO25</span></div></div>' +
       "</div>" +
     "</div></div></section>" +
 
     '<div class="marquee"><div class="marquee-track">' +
-      "<span>شحن مجاني فوق ٧٥٠ ج</span><span>استبدال خلال ١٤ يوم</span><span>دفع عند الاستلام</span><span>أقمشة مختارة</span><span>قصّات مريحة</span>" +
-      "<span>شحن مجاني فوق ٧٥٠ ج</span><span>استبدال خلال ١٤ يوم</span><span>دفع عند الاستلام</span><span>أقمشة مختارة</span><span>قصّات مريحة</span>" +
+      "<span>شحن مجاني فوق ٧٥٠ ج.م</span><span>استبدال خلال ١٤ يوم</span><span>دفع عند الاستلام</span><span>أقمشة مختارة</span><span>قصّات مريحة</span>" +
+      "<span>شحن مجاني فوق ٧٥٠ ج.م</span><span>استبدال خلال ١٤ يوم</span><span>دفع عند الاستلام</span><span>أقمشة مختارة</span><span>قصّات مريحة</span>" +
     "</div></div>" +
 
     '<section class="section"><div class="wrap">' +
@@ -97,7 +98,7 @@ function viewHome() {
 
     '<section class="section" style="padding-top:0"><div class="wrap">' +
       '<div class="section-head"><div><h2>الأقسام</h2><p>سبعة أقسام · اختاري اللي يناسبك</p></div></div>' +
-      '<div class="cats">' + RIMZO_CATS.map(c =>
+      '<div class="cats">' + catsByCount.map(c =>
         '<a class="cat-card" href="#/shop/' + c.id + '">' +
           '<img src="' + c.img + '" alt="' + esc(c.name) + '" loading="lazy">' +
           '<div class="cat-card-body"><div><b>' + esc(c.name) + "</b><small>" + pcount(catCount(c.id)) + "</small></div>" +
@@ -106,14 +107,14 @@ function viewHome() {
       "</div>" +
     "</div></section>" +
 
-    '<div class="quote"><p>الأناقة مش كمية.<br><em>قطعة واحدة مضبوطة</em> تكفي.</p><small>RIMZO · EDIT</small></div>' +
+    '<div class="quote"><p>الأناقة مش كمية.<br><em>قطعة واحدة مضبوطة</em> تكفي.</p><small>رمزو · مختارات</small></div>' +
 
     '<section class="section"><div class="wrap"><div class="story">' +
-      '<img src="assets/img/set-abaya.jpg" alt="داخل متجر رمزو">' +
+      '<img src="assets/img/store.jpg" alt="داخل متجر رمزو">' +
       "<div>" +
         "<h2>بنفصّل <em>على مهل</em></h2>" +
         "<p>كل قطعة بتختار قبل ما تدخل المتجر: القماش بيتكرمش بسرعة؟ الطول مناسب للحركة؟ اللون بيفتح بعد الغسيل؟ لو أيوة، مش بتنزل.</p>" +
-        "<p>الأسعار بتبدأ من ٤٩٩ ج، والشحن لكل المحافظات، والدفع عند الاستلام عشان تشوفي القطعة الأول.</p>" +
+        "<p>الأسعار بتبدأ من ٤٩٩ ج.م، والشحن لكل المحافظات، والدفع عند الاستلام عشان تشوفي القطعة الأول.</p>" +
         '<a class="btn btn-line" href="#/shop">اتفرجي على المجموعة</a>' +
       "</div>" +
     "</div></div></section>" +
@@ -122,7 +123,7 @@ function viewHome() {
       '<div class="promo-media"><img src="assets/img/dress-evening-floral.jpg" alt="عرض رمزو"></div>' +
       '<div class="promo-body">' +
         "<h2>٢٥٪ على أول طلب</h2>" +
-        "<p>اختاري اللي يعجبك، وحطي الكود في السلة. شغال على الطلبات فوق ١٠٠٠ جنيه.</p>" +
+        "<p>اختاري اللي يعجبك، وحطي الكود في السلة. شغال على الطلبات فوق ١٠٠٠ ج.م.</p>" +
         '<div class="coupon">RIMZO25 <button data-act="copy" data-copy="RIMZO25">انسخي</button></div>' +
         '<a class="btn btn-accent" href="#/shop" style="align-self:flex-start;margin-top:6px">ابدأي</a>' +
       "</div>" +
@@ -137,7 +138,7 @@ function viewHome() {
     '<section class="section" style="padding-top:0"><div class="wrap">' +
       '<div class="section-head"><div><h2>قبل ما تطلبي</h2><p>أربع حاجات تطمنك</p></div></div>' +
       '<div class="feat-list">' +
-        '<div class="feat-row"><span class="n">٠١</span><div><b>توصيل ٢–٥ أيام</b><p>شحن لكل المحافظات، ومجاني فوق ٧٥٠ ج.</p></div></div>' +
+        '<div class="feat-row"><span class="n">٠١</span><div><b>توصيل ٢–٥ أيام</b><p>شحن لكل المحافظات، ومجاني فوق ٧٥٠ ج.م.</p></div></div>' +
         '<div class="feat-row"><span class="n">٠٢</span><div><b>استبدال ١٤ يوم</b><p>المقاس مش مظبوط؟ بنستبدله من غير أسئلة.</p></div></div>' +
         '<div class="feat-row"><span class="n">٠٣</span><div><b>دفع عند الاستلام</b><p>عايني القطعة والقماش قبل ما تدفعي.</p></div></div>' +
         '<div class="feat-row"><span class="n">٠٤</span><div><b>مساعدة في المقاس</b><p>على واتساب، نساعدك تختاري المقاس الصح.</p></div></div>' +
@@ -336,7 +337,7 @@ function viewProduct(id) {
               "<tr><td>XXL</td><td>120</td><td>76</td></tr></table>" +
               '<p class="note">القياسات تقريبية ±٢ سم. المقاسات بالسنتيمتر.</p></div></div>' +
             '<div class="acc-item"><button class="acc-btn" data-act="acc">العناية بالقطعة ' + ICONS.plus + '</button><div class="acc-body">' + esc(p.care || "") + "</div></div>" +
-            '<div class="acc-item"><button class="acc-btn" data-act="acc">الشحن والاسترجاع ' + ICONS.plus + "</button><div class=\"acc-body\">الشحن ٤٥–٨٥ ج حسب المحافظة، ومجاني فوق ٧٥٠ ج. التوصيل ٢–٥ أيام عمل. الاستبدال أو الاسترجاع خلال ١٤ يوم بشرط القطعة تكون بحالتها.</div></div>" +
+            '<div class="acc-item"><button class="acc-btn" data-act="acc">الشحن والاسترجاع ' + ICONS.plus + "</button><div class=\"acc-body\">الشحن ٤٥–٨٥ ج.م حسب المحافظة، ومجاني فوق ٧٥٠ ج.م. التوصيل ٢–٥ أيام عمل. الاستبدال أو الاسترجاع خلال ١٤ يوم بشرط القطعة تكون بحالتها.</div></div>" +
           "</div>" +
         "</div>" +
       "</div>" +
@@ -536,6 +537,56 @@ function viewWishlist() {
     "</div>";
 }
 
+
+/* ============================================================
+   صفحات المحتوى (عن المتجر / الشحن / الاستبدال / الخصوصية)
+   ============================================================ */
+const PAGE_COPY = {
+  about: {
+    title: "عن المتجر",
+    lead: "أتيليه صغير، بيختار القطعة بالقطعة.",
+    blocks: [
+      ["بنختار إزاي", "بنبدأ من القماش: بيتنفس؟ بيتكرمش بسرعة؟ اللون بيفتح بعد الغسيل؟ لو أيوة، مش بتنزل. كل قطعة بتتلبس وتتغسل قبل ما تظهر في المتجر."],
+      ["الستايل", "قطع محتشمة بتفاصيل مدروسة وقصّات مريحة، وألوان هادية تفضل معاكي من الشتا للصيف."],
+      ["بنشحن لمين", "لكل محافظات مصر، الدفع عند الاستلام، والاستبدال خلال ١٤ يوم."]
+    ]
+  },
+  shipping: {
+    title: "الشحن والتوصيل",
+    lead: "شحن لكل محافظات مصر، والدفع عند الاستلام.",
+    blocks: [
+      ["مدة التوصيل", "من ٢ لـ ٥ أيام عمل من تأكيد الطلب. المحافظات البعيدة ممكن توصل ٦ أيام."],
+      ["تكلفة الشحن", "من ٤٥ ج.م لـ ٨٥ ج.م حسب المحافظة، ومجاني للطلبات فوق ٧٥٠ ج.م."],
+      ["تتبع الطلب", "بعد التأكيد بيوصلك رقم الطلب، وتقدري تتابعيه من صفحة «تتبع أوردر» في أي وقت."]
+    ]
+  },
+  returns: {
+    title: "الاستبدال والاسترجاع",
+    lead: "١٤ يوم من الاستلام، بشرط القطعة تكون بحالتها.",
+    blocks: [
+      ["الاستبدال", "المقاس مش مظبوط؟ كلّمينا على واتساب وبنظبط الاستبدال في أقرب وقت."],
+      ["الاسترجاع", "بعد ما نستلم القطعة ونتأكد إنها بحالتها وبكامل تغليفها، بيتم رد المبلغ."],
+      ["قبل ما تبعتيه", "ابعتيه مع رقم الطلب، عشان نلاقيه بسرعة."]
+    ]
+  },
+  privacy: {
+    title: "الخصوصية",
+    lead: "بياناتك تفضل معاكي.",
+    blocks: [
+      ["مفيش دفع أونلاين", "الموقع مش بيطلب بطاقة ولا بيحفظها. الدفع عند الاستلام أو تحويل بعد التأكيد."],
+      ["بيانات الطلب", "الاسم والموبايل والعنوان بيتحفظوا على جهازك، وبيتبعتوا مع الطلب على واتساب عشان التوصيل بس."],
+      ["السلة والمفضلة", "بيتحفظوا في المتصفح على جهازك. لو مسحتِ بيانات المتصفح بيروحوا معاها."]
+    ]
+  }
+};
+
+function viewPages(slug) {
+  const p = PAGE_COPY[slug] || PAGE_COPY.about;
+  return '<div class="wrap"><div class="page-head"><div class="crumbs"><a href="#/">الرئيسية</a><span>/</span><span>' + esc(p.title) + "</span></div><h1>" + esc(p.title) + '</h1><p class="sub">' + esc(p.lead) + "</p></div>" +
+    '<div class="prose">' + p.blocks.map(b => "<h2>" + esc(b[0]) + "</h2><p>" + esc(b[1]) + "</p>").join("") +
+    '<p><a class="btn btn-line" href="#/shop">اتفرجي على المجموعة</a></p></div></div>';
+}
+
 /* ============================================================
    الراوتر
    ============================================================ */
@@ -569,6 +620,7 @@ function render() {
   else if (p0 === "order") { html = viewOrder(parts[1]); App.view = "order"; title = "أوردر " + (parts[1] || ""); }
   else if (p0 === "track") { html = viewTrack(parts[1]); App.view = "track"; title = "تتبع أوردر | رمزو"; }
   else if (p0 === "wishlist") { html = viewWishlist(); App.view = "wish"; title = "المفضلة | رمزو"; }
+  else if (p0 === "pages") { html = viewPages(parts[1]); App.view = "pages"; title = (PAGE_COPY[parts[1]] || PAGE_COPY.about).title + " | رمزو"; }
   else { html = viewHome(); App.view = "home"; }
 
   app.innerHTML = html;
